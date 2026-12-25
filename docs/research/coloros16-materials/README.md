@@ -1,48 +1,48 @@
-# ColorOS 16 材质分析与 DesktopGo 实现方案
+# ColorOS 16 Material Analysis and DesktopGo Implementation Plan
 
-归档日期：2026-11-11。状态：**浅色按明确参考改为模糊壁纸与半透明浅灰混合；深色随后按透色反馈移除亮度压缩，改为模糊壁纸与半透明近黑混合**。参考图用于外观方向判断，不声称已完成真机视觉对齐。通知式材质仍为候选。归档报告和证据保留分析时快照，当前算法与适配参数见 [柔雾实现记录](../../coloros-folder-material.md)。
+Archived: 2026-11-11. Status: **Light mode changed to blurred wallpaper blended with semi-transparent light gray per the explicit reference; dark mode subsequently removed brightness compression after translucency feedback, changing to blurred wallpaper blended with semi-transparent near-black.** Reference images are for visual direction only and do not claim completed real-device visual alignment. Notification-style material remains a candidate. The archived reports and evidence preserve the analysis-time snapshot; the current algorithm and adaptation parameters are in [Soft-Mist Implementation Record](../../coloros-folder-material.md).
 
-本目录保存本次完整分析、原生代码与资源的关键摘录，以及基于 DesktopGo 现有结构的实现方案。文件夹、应用图标、通知、控制中心和 COUI 卡片分别分析，避免将一种表面的参数误用到另一种表面。
+This directory holds the complete analysis for this round, key excerpts of native code and resources, and an implementation plan based on DesktopGo's existing structure. Folders, app icons, notifications, Control Center, and COUI cards are analyzed separately, to avoid misapplying parameters from one surface to another.
 
-## 阅读顺序
+## Reading Order
 
-| 文档                                                 | 内容                                                                                    |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| [分析总报告](analysis.md)                            | 材质分类、文件夹与通知的日夜配方、数值对照、通知不同状态、与当前项目的差异              |
-| [桌面分项报告](launcher.md)                          | 应用图标暗色重绘、文件夹完整模糊与普通背景、服务和 shader 分工、条件高光、展开态与 Dock |
-| [系统卡片分项报告](systemui.md)                      | QS 四步配方、SystemUI 自身 shader、FluidGlass 资源皮肤、COUI 深色卡片与开关条件         |
-| [实现方案](implementation-plan.md)                   | 目标选择、模块职责、混色算法、纹理与回退、实施顺序、验证和验收要求                      |
-| [现有柔雾实现记录](../../coloros-folder-material.md) | 当前浅深色适配算法、平台边界及按阶段区分的验证结果                                      |
+| Document | Content |
+| --- | --- |
+| [Analysis Summary Report](analysis.md) | Material categories, day/night recipes for folders and notifications, numerical comparisons, notification states, and differences from the current project |
+| [Desktop Item Report](launcher.md) | App-icon dark redraw, complete folder blur and ordinary background, service and shader responsibilities, conditional highlights, expanded state, and Dock |
+| [System Card Report](systemui.md) | QS four-step recipe, SystemUI's own shader, FluidGlass resource skins, COUI dark cards, and switch conditions |
+| [Implementation Plan](implementation-plan.md) | Target selection, module responsibilities, blending algorithm, texture and fallback, implementation order, verification, and acceptance requirements |
+| [Current Soft-Mist Implementation Record](../../coloros-folder-material.md) | Current light/dark adaptation algorithm, platform boundaries, and verification results by phase |
 
-## 最重要的结论
+## Most Important Conclusions
 
-1. ColorOS 没有一个可以无条件复用到所有表面的“统一柔雾配方”。
-2. Launcher 文件夹完整深色材质是 MIX → OVERLAY；SystemUI 普通通知使用面板与卡片两组配方，包含 LUMINOSITY，能明显收敛背景亮度。
-3. 普通应用图标的深黑底图、COUI 黑底卡片、文件夹普通黑色回退层都属于不同路径。
-4. top/bottom layer 是混色层名称，不是固定纵向渐变；高光描边有条件，不能默认添加常驻白框。
-5. 分析时 DesktopGo 在原生混色后附加的浅色雾色和纵向渐变已移除；当前浅色改为模糊壁纸与半透明浅灰直接混合，不叠加原生配方。共享纹理、32 CSS px 模糊和文件夹/Dock/搜索统一材质仍属于平台或产品适配。
-6. 本轮未取得用户手机的运行状态，不能承诺已解释该手机文件夹“更黑”的唯一原因，也不能宣布真机视觉完全一致。
+1. ColorOS does not have a "unified soft-mist recipe" that can be reused unconditionally across all surfaces.
+2. The Launcher folder's complete dark material is MIX → OVERLAY; SystemUI ordinary notifications use two sets of panel and card recipes, including LUMINOSITY, which substantially constrains background brightness.
+3. Ordinary app icons' dark-black base images, COUI black-base cards, and the folder's ordinary black fallback layer belong to different paths.
+4. top/bottom layer is a blending-layer name, not a fixed vertical gradient; highlight strokes are conditional and should not be added by default as a permanent white frame.
+5. At analysis time, DesktopGo's light-mode mist color and vertical gradient added after native blending were removed; light mode now blends blurred wallpaper directly with semi-transparent light gray, without stacking the native recipe. Shared texture, 32 CSS px blur, and unified folder/Dock/search material remain platform or product adaptations.
+6. This round did not obtain the user's phone runtime state, so it cannot promise to explain the unique cause of that phone's "darker" folder, nor declare real-device visuals fully consistent.
 
-## 项目内证据
+## Project Evidence
 
-| 文件                                        | 用途                                                                              |
-| ------------------------------------------- | --------------------------------------------------------------------------------- |
-| [桌面证据摘录](evidence/launcher.md)        | Launcher 类、图标加载、文件夹参数、背景层、描边和 Dock 的引用上下文               |
-| [系统卡片证据摘录](evidence/systemui.md)    | 通知、QS、COUI、shader 和资源的引用上下文                                         |
-| [DesktopGo 状态摘录](evidence/desktopgo.md) | 归档时颜色转换、纹理生成与 CSS 的引用上下文                                       |
-| [来源与哈希清单](evidence/sources.json)     | 三份原报告的 SHA-256，62 个源文件的完整文件 SHA-256、原路径、原始引用行和摘录范围 |
+| File | Purpose |
+| --- | --- |
+| [Desktop Evidence Excerpt](evidence/launcher.md) | Launcher classes, icon loading, folder parameters, background layers, strokes, and Dock reference context |
+| [System Card Evidence Excerpt](evidence/systemui.md) | Notifications, QS, COUI, shader, and resource reference context |
+| [DesktopGo Status Excerpt](evidence/desktopgo.md) | Color conversion, texture generation, and CSS reference context at archival |
+| [Sources and Hash Inventory](evidence/sources.json) | SHA-256 values for the three original reports, complete file SHA-256 values for 62 source files, original paths, original reference lines, and excerpt ranges |
 
-三份报告的正文保留完整分析内容，源码链接已改到项目内摘录，主要证据不依赖本机外部目录。摘录保留原始行号，显示时仅规范化行尾空白，便于和完整源文件核对；它们不是完整反编译副本。来源哈希始终基于原文件的完整字节。报告中的原始路径、原始 Evidence ID 和工具警告用于追溯，未将完整 APK、资源媒体或全部 REA JSON 复制入仓库。
+The three reports retain their complete analysis text; source links now point to in-project excerpts. The main evidence no longer depends on external directories on this machine. Excerpts preserve original line numbers, with only trailing whitespace normalized for display, to facilitate checking against complete source files; they are not complete decompiled copies. Source hashes are always based on the original file's complete bytes. Original paths, original Evidence IDs, and tool warnings in the reports are retained for traceability; complete APKs, resource media, or all REA JSON were not copied into the repository.
 
-原始资料根目录：`D:/Project/other/ColorOS16/analysis`。额外定向反编译位于本项目忽略目录 `build-script/coloros-*-20261111`。其他机器无需拥有这些目录即可阅读报告和归档摘录，但若要重新反编译或确认摘录外的方法，仍需取得相应原始资料。
+Original materials root: `D:/Project/other/ColorOS16/analysis`. Additional targeted decompilation is in this project's ignored directory `build-script/coloros-*-20261111`. Other machines need not own these directories to read the reports and archived excerpts, but re-decompiling or confirming methods outside the excerpts still requires obtaining the corresponding original materials.
 
-## 证据身份与解释边界
+## Evidence Identity and Interpretation Boundaries
 
-- 固件：OnePlus PKR110，`PKR110_16.0.9.401(CN01)`；不是所有 ColorOS 16 机型的无条件结论。
-- OplusLauncher：16.6.13，SHA-256 `3b023e0211f8660988ff1cf7bb4c37129e07d3ce506e8047f8542fbfa64ba3cf`。
-- SystemUI：16.99.12，SHA-256 `376e29fe98139720c8d696cfdc0f48d9c3494ed92cecbfcfb0323e33d6fb86e2`。
-- 原生 8 位色值采用 Android AARRGGBB；不能原样当成 CSS RRGGBBAA。
-- 数值向量是限定输入与步骤下的公式计算，不是截图取色或设备实测。
-- 已保存的源码是静态工具输出；未证明用户设备当前开关、壁纸输入、全部 overlay、BlurService 内核或最终显示色彩管理。
+- Firmware: OnePlus PKR110, `PKR110_16.0.9.401(CN01)`; not an unconditional conclusion for all ColorOS 16 devices.
+- OplusLauncher: 16.6.13, SHA-256 `3b023e0211f8660988ff1cf7bb4c37129e07d3ce506e8047f8542fbfa64ba3cf`.
+- SystemUI: 16.99.12, SHA-256 `376e29fe98139720c8d696cfdc0f48d9c3494ed92cecbfcfb0323e33d6fb86e2`.
+- Native 8-bit color values use Android AARRGGBB; they must not be used directly as CSS RRGGBBAA.
+- Numerical vectors are formula calculations under specified inputs and steps, not screenshot sampling or device measurements.
+- Saved source is static tool output; it does not prove the user's device's current switches, wallpaper inputs, all overlays, BlurService kernel, or final display color management.
 
-归档阶段只修改文档。后续按用户要求实施 Launcher 基准，再根据用户反馈及外观参考调整深色，详见实现记录；未创建提交或更改暂存区。用户提供的图片只用作外观参考；未启动应用或后台服务，也不使用截图、像素比较或图像回归作为验证手段。
+The archival phase modified only documents. Subsequently, per user request, the Launcher baseline was implemented, then dark mode was adjusted according to user feedback and visual references; see the implementation record. No commit was created or staging area changed. User-provided images were used only as visual references; no application or background service was started, and screenshots, pixel comparison, or image regression are not used as verification methods.

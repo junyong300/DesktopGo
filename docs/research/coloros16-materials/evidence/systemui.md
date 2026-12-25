@@ -1,14 +1,14 @@
-# SystemUI 与 COUI证据摘录
+# SystemUI and COUI Evidence Excerpts
 
-归档日期：2026-11-11。保留原始行号及引用附近上下文；不是完整反编译副本，不代表运行观察。全文 SHA-256、摘录范围及来源见 [sources.json](sources.json)。较长 shader 字符串保留原始 Java 转义。
+Archived on 2026-11-11. Original line numbers and the context around each citation are preserved; this is not a complete decompiled copy and does not represent runtime observation. Full SHA-256 hashes, excerpt ranges, and sources are in [sources.json](sources.json). Longer shader strings retain their original Java escaping.
 
 ## source-007
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/Settings/resources/res/values-night/colors.xml`  
-全文 SHA-256：`5fe8a3cbbf1b71c9433264e688ee6520d294e043ba19af5013f8ff1b22a04bcc`  
-原始引用行：287
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/Settings/resources/res/values-night/colors.xml`  
+Full SHA-256: `5fe8a3cbbf1b71c9433264e688ee6520d294e043ba19af5013f8ff1b22a04bcc`  
+Originally cited lines: 287
 
-原文件第 281–315 行：
+Source file lines 281–315:
 
 ```text
   281 |     <color name="coui_color_assist_yellow">#c29427</color>
@@ -50,11 +50,11 @@
 
 ## source-008
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/Settings/resources/res/values/colors.xml`  
-全文 SHA-256：`74b25b4ea7c58766d91a95bf3d64eee130277cadae0516218eee79f25651e29f`  
-原始引用行：888
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/Settings/resources/res/values/colors.xml`  
+Full SHA-256: `74b25b4ea7c58766d91a95bf3d64eee130277cadae0516218eee79f25651e29f`  
+Originally cited lines: 888
 
-原文件第 882–916 行：
+Source file lines 882–916:
 
 ```text
   882 |     <color name="coui_color_background_elevated_dark">#1e1e1e</color>
@@ -96,11 +96,11 @@
 
 ## source-009
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/Settings/resources/res/values/styles.xml`  
-全文 SHA-256：`947670256b925d8b97ea59159b8480f92b9c0712ff9a114dcd617257d5f4c60a`  
-原始引用行：11938
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/Settings/resources/res/values/styles.xml`  
+Full SHA-256: `947670256b925d8b97ea59159b8480f92b9c0712ff9a114dcd617257d5f4c60a`  
+Originally cited lines: 11938
 
-原文件第 11932–11966 行：
+Source file lines 11932–11966:
 
 ```text
 11932 |         <item name="couiColorPrimaryText">@color/coui_color_primary_text_blue</item>
@@ -142,11 +142,11 @@
 
 ## source-010
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/drawable/_bg_flashlight_brightness_levelbase_fluid_glass_bg__0_res_0x7f0804c0.xml`  
-全文 SHA-256：`7cb37a5ef138a36d2065b56d7c63ee835495b1ad8eafa8eaaa4bde216045faab`  
-原始引用行：8
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/drawable/_bg_flashlight_brightness_levelbase_fluid_glass_bg__0_res_0x7f0804c0.xml`  
+Full SHA-256: `7cb37a5ef138a36d2065b56d7c63ee835495b1ad8eafa8eaaa4bde216045faab`  
+Originally cited lines: 8
 
-原文件第 2–20 行：
+Source file lines 2–20:
 
 ```text
     2 | <gradient xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
@@ -172,11 +172,11 @@
 
 ## source-011
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/drawable/bg_flashlight_brightness_levelbase_fluid_glass_bg.xml`  
-全文 SHA-256：`18bb3ace0fc55987b3ba34e926645a5ae0f7a931efbe494263d030408d035ced`  
-原始引用行：10
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/drawable/bg_flashlight_brightness_levelbase_fluid_glass_bg.xml`  
+Full SHA-256: `18bb3ace0fc55987b3ba34e926645a5ae0f7a931efbe494263d030408d035ced`  
+Originally cited lines: 10
 
-原文件第 4–17 行：
+Source file lines 4–17:
 
 ```text
     4 |     android:width="130dp"
@@ -197,11 +197,11 @@
 
 ## source-012
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/drawable/status_bar_qs_highlighttile_active_icon_fluid_glass_bg.xml`  
-全文 SHA-256：`23818ea3aebed29f8e16df511c328aad766939d0bd0683ed6c38d9299be93bef`  
-原始引用行：8
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/drawable/status_bar_qs_highlighttile_active_icon_fluid_glass_bg.xml`  
+Full SHA-256: `23818ea3aebed29f8e16df511c328aad766939d0bd0683ed6c38d9299be93bef`  
+Originally cited lines: 8
 
-原文件第 2–12 行：
+Source file lines 2–12:
 
 ```text
     2 | <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -219,11 +219,11 @@
 
 ## source-013
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/values-night/colors.xml`  
-全文 SHA-256：`a93f2b97e6ab5ecfa8da393d09462e4f9bfb32bf66b30b950ed17de36edd9919`  
-原始引用行：425, 596
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/values-night/colors.xml`  
+Full SHA-256: `a93f2b97e6ab5ecfa8da393d09462e4f9bfb32bf66b30b950ed17de36edd9919`  
+Originally cited lines: 425, 596
 
-原文件第 419–453 行：
+Source file lines 419–453:
 
 ```text
   419 |     <color name="media_panel_bg_blur">#c0282828</color>
@@ -263,7 +263,7 @@
   453 |     <color name="notification_popup_menu_panel_background_color_no_blur">#f2424242</color>
 ```
 
-原文件第 590–624 行：
+Source file lines 590–624:
 
 ```text
   590 |     <color name="status_bar_qs_footer_date">#e6ffffff</color>
@@ -305,11 +305,11 @@
 
 ## source-014
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/values/colors.xml`  
-全文 SHA-256：`375213f5e76f120117b77eb6826a93cd0c9d1e78ee5920d1fb64fcc325379a02`  
-原始引用行：562, 1570, 2043
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/values/colors.xml`  
+Full SHA-256: `375213f5e76f120117b77eb6826a93cd0c9d1e78ee5920d1fb64fcc325379a02`  
+Originally cited lines: 562, 1570, 2043
 
-原文件第 556–590 行：
+Source file lines 556–590:
 
 ```text
   556 |     <color name="coui_color_card_background">#ffffff</color>
@@ -349,7 +349,7 @@
   590 |     <color name="coui_color_container_mint_dark">#394342</color>
 ```
 
-原文件第 1564–1598 行：
+Source file lines 1564–1598:
 
 ```text
  1564 |     <color name="navigation_bar_home_handle_split_screen_color">#e6808080</color>
@@ -389,7 +389,7 @@
  1598 |     <color name="notification_panoramic_aod_bg">#1f1f1f</color>
 ```
 
-原文件第 2037–2071 行：
+Source file lines 2037–2071:
 
 ```text
  2037 |     <color name="status_bar_qs_smalltile_bg_color_active">#19ffffff</color>
@@ -431,11 +431,11 @@
 
 ## source-015
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/values/integers.xml`  
-全文 SHA-256：`122356f9237d03dae5952fcf90311d50472dc9f5df041549705e1ddb0e69a654`  
-原始引用行：19
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/SystemUI/resources/res/values/integers.xml`  
+Full SHA-256: `122356f9237d03dae5952fcf90311d50472dc9f5df041549705e1ddb0e69a654`  
+Originally cited lines: 19
 
-原文件第 13–47 行：
+Source file lines 13–47:
 
 ```text
    13 |     <integer name="aod_surface_bitmap_right_margin">4</integer>
@@ -477,11 +477,11 @@
 
 ## source-023
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/notification-material-20261111/com/oplus/systemui/notification/blur/ViewBlurManager.java`  
-全文 SHA-256：`381f7f774daf3c10bf4668683d3730d7b2fb47a3c113a3585cdc856f65514ef1`  
-原始引用行：729, 755, 871, 894
+Source file: `D:/Project/other/ColorOS16/analysis/focused/notification-material-20261111/com/oplus/systemui/notification/blur/ViewBlurManager.java`  
+Full SHA-256: `381f7f774daf3c10bf4668683d3730d7b2fb47a3c113a3585cdc856f65514ef1`  
+Originally cited lines: 729, 755, 871, 894
 
-原文件第 723–783 行：
+Source file lines 723–783:
 
 ```text
   723 |             Trace.traceBegin(8L, "motionBlurHelper-refreshMotionBlurAmount");
@@ -547,7 +547,7 @@
   783 |             Integer num3 = this.notificationCenterMaterialColor;
 ```
 
-原文件第 865–922 行：
+Source file lines 865–922:
 
 ```text
   865 |     }
@@ -612,11 +612,11 @@
 
 ## source-024
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/notification-material-20261111/com/oplus/systemui/notification/lockscreen/effect/BlurStroke.java`  
-全文 SHA-256：`de48dd6ad3f73b85580e47b48c6a5e27c5e6af1ede301719461a17545ad6596a`  
-原始引用行：21
+Source file: `D:/Project/other/ColorOS16/analysis/focused/notification-material-20261111/com/oplus/systemui/notification/lockscreen/effect/BlurStroke.java`  
+Full SHA-256: `de48dd6ad3f73b85580e47b48c6a5e27c5e6af1ede301719461a17545ad6596a`  
+Originally cited lines: 21
 
-原文件第 15–49 行：
+Source file lines 15–49:
 
 ```text
    15 |     private final GradientStrokeLineParams strokeParams;
@@ -658,11 +658,11 @@
 
 ## source-025
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/notification-material-20261111/com/oplusos/systemui/common/blurability/platformblur/KeyguardStackingBlurConfig.java`  
-全文 SHA-256：`28f330a91fdc650b48887eeb2124967649f48071a1a8b97aef05dd89d9d09a83`  
-原始引用行：54
+Source file: `D:/Project/other/ColorOS16/analysis/focused/notification-material-20261111/com/oplusos/systemui/common/blurability/platformblur/KeyguardStackingBlurConfig.java`  
+Full SHA-256: `28f330a91fdc650b48887eeb2124967649f48071a1a8b97aef05dd89d9d09a83`  
+Originally cited lines: 54
 
-原文件第 48–68 行：
+Source file lines 48–68:
 
 ```text
    48 |         blurConfig2.setCornerRadius(f2);
@@ -690,11 +690,11 @@
 
 ## source-026
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/notification-material-20261111/com/oplusos/systemui/common/util/NotifiAndQsPlatformBlurExKt.java`  
-全文 SHA-256：`071ef153e97e681ce8a1cfcdfac631d42f0af23748a4e628f4daaa790202f437`  
-原始引用行：16
+Source file: `D:/Project/other/ColorOS16/analysis/focused/notification-material-20261111/com/oplusos/systemui/common/util/NotifiAndQsPlatformBlurExKt.java`  
+Full SHA-256: `071ef153e97e681ce8a1cfcdfac631d42f0af23748a4e628f4daaa790202f437`  
+Originally cited lines: 16
 
-原文件第 10–44 行：
+Source file lines 10–44:
 
 ```text
    10 | import com.oplusos.systemui.common.blurability.ViewBlurProxy;
@@ -736,11 +736,11 @@
 
 ## source-027
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/notification-pipeline-20261111/com/oplus/systemui/notification/lockscreen/effect/NotificationEffectRepository.java`  
-全文 SHA-256：`59b3a462783592bedb05661aaa696088560d2a2e89e05b410c0e0e313bac76a0`  
-原始引用行：17
+Source file: `D:/Project/other/ColorOS16/analysis/focused/notification-pipeline-20261111/com/oplus/systemui/notification/lockscreen/effect/NotificationEffectRepository.java`  
+Full SHA-256: `59b3a462783592bedb05661aaa696088560d2a2e89e05b410c0e0e313bac76a0`  
+Originally cited lines: 17
 
-原文件第 11–45 行：
+Source file lines 11–45:
 
 ```text
    11 | import kotlinx.coroutines.flow.StateFlow;
@@ -782,11 +782,11 @@
 
 ## source-028
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/notification-pipeline-20261111/com/oplusos/systemui/common/blurability/platformblur/PlatformBlurDrawable.java`  
-全文 SHA-256：`217c255da5704f12e3daa9487b5d0790604befa816fac2b4992bc692112caba0`  
-原始引用行：77, 124
+Source file: `D:/Project/other/ColorOS16/analysis/focused/notification-pipeline-20261111/com/oplusos/systemui/common/blurability/platformblur/PlatformBlurDrawable.java`  
+Full SHA-256: `217c255da5704f12e3daa9487b5d0790604befa816fac2b4992bc692112caba0`  
+Originally cited lines: 77, 124
 
-原文件第 71–105 行：
+Source file lines 71–105:
 
 ```text
    71 |                 logBuffer.log(TAG, LogLevel.DEBUG, "[setBlurMaskColor] " + Integer.toHexString(i) + " for " + ((String) this.getHostViewName.invoke()), (Throwable) null);
@@ -826,7 +826,7 @@
   105 |             blurParam3.setBlurRadius((int) (blurConfig.getBlurRadius() * f));
 ```
 
-原文件第 118–152 行：
+Source file lines 118–152:
 
 ```text
   118 |                 blurDrawable.setEnableBlurShader(true);
@@ -868,11 +868,11 @@
 
 ## source-029
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/notification-pipeline-20261111/com/oplusos/systemui/common/blurability/ViewBlurProxy.java`  
-全文 SHA-256：`7b77ccc773c03b1b023f2eb77955f23a6c9b0156190a8969baa44aecff7842b2`  
-原始引用行：324
+Source file: `D:/Project/other/ColorOS16/analysis/focused/notification-pipeline-20261111/com/oplusos/systemui/common/blurability/ViewBlurProxy.java`  
+Full SHA-256: `7b77ccc773c03b1b023f2eb77955f23a6c9b0156190a8969baa44aecff7842b2`  
+Originally cited lines: 324
 
-原文件第 318–352 行：
+Source file lines 318–352:
 
 ```text
   318 |         BlendWallpaperBlurDrawable blendDrawable = getBlendWallpaperBlurHelper().getBlendDrawable();
@@ -914,11 +914,11 @@
 
 ## source-045
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-backend-analysis-20261111/com/oplus/posteffect/agsl/ShaderBlendParam.java`  
-全文 SHA-256：`4ed3afef91000ffc9cf3ab7585212bdf63956739c9c300c0a6017c92d978aec3`  
-原始引用行：60, 62
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-backend-analysis-20261111/com/oplus/posteffect/agsl/ShaderBlendParam.java`  
+Full SHA-256: `4ed3afef91000ffc9cf3ab7585212bdf63956739c9c300c0a6017c92d978aec3`  
+Originally cited lines: 60, 62
 
-原文件第 54–90 行：
+Source file lines 54–90:
 
 ```text
    54 |     public String toString() {
@@ -962,11 +962,11 @@
 
 ## source-046
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-base-analysis-20261111/com/oplus/posteffect/drawable/BaseDrawable.java`  
-全文 SHA-256：`8e4caaf57e8e2e8520b34faca4a664c3aadfced2b3739382fa9f1b67efc53bd9`  
-原始引用行：31
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-base-analysis-20261111/com/oplus/posteffect/drawable/BaseDrawable.java`  
+Full SHA-256: `8e4caaf57e8e2e8520b34faca4a664c3aadfced2b3739382fa9f1b67efc53bd9`  
+Originally cited lines: 31
 
-原文件第 25–59 行：
+Source file lines 25–59:
 
 ```text
    25 | import com.oplus.posteffect.BaseParam;
@@ -1008,11 +1008,11 @@
 
 ## source-047
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-blend-analysis-20261111/com/oplus/posteffect/drawable/BlendDrawable.java`  
-全文 SHA-256：`6d33f46637ef32e41e2c23b52f9ffdbe3a301da6e783b6b15e1ba30db5510b26`  
-原始引用行：111
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-blend-analysis-20261111/com/oplus/posteffect/drawable/BlendDrawable.java`  
+Full SHA-256: `6d33f46637ef32e41e2c23b52f9ffdbe3a301da6e783b6b15e1ba30db5510b26`  
+Originally cited lines: 111
 
-原文件第 105–139 行：
+Source file lines 105–139:
 
 ```text
   105 |
@@ -1054,11 +1054,11 @@
 
 ## source-048
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-continuous-analysis-20261111/com/oplus/posteffect/drawable/ContinuousBlurDrawable.java`  
-全文 SHA-256：`e898d9d51539ea0f0857e332193fff64330ab1434e06c62eb041f384728fc645`  
-原始引用行：127
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-continuous-analysis-20261111/com/oplus/posteffect/drawable/ContinuousBlurDrawable.java`  
+Full SHA-256: `e898d9d51539ea0f0857e332193fff64330ab1434e06c62eb041f384728fc645`  
+Originally cited lines: 127
 
-原文件第 121–155 行：
+Source file lines 121–155:
 
 ```text
   121 |                     invalidate();
@@ -1100,11 +1100,11 @@
 
 ## source-049
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-drawable-analysis-20261111/com/oplus/systemui/qs/base/res/FluidGlassResPool$$ExternalSyntheticLambda0.java`  
-全文 SHA-256：`36553a3428958a12b2f0313b585d67f5b3b4fe1fc36bd78d890792f12ba41bda`  
-原始引用行：21
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-drawable-analysis-20261111/com/oplus/systemui/qs/base/res/FluidGlassResPool$$ExternalSyntheticLambda0.java`  
+Full SHA-256: `36553a3428958a12b2f0313b585d67f5b3b4fe1fc36bd78d890792f12ba41bda`  
+Originally cited lines: 21
 
-原文件第 15–34 行：
+Source file lines 15–34:
 
 ```text
    15 |     }
@@ -1131,11 +1131,11 @@
 
 ## source-050
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-glass-analysis-20261111/com/oplus/systemui/qs/base/res/FluidGlassResPool.java`  
-全文 SHA-256：`d681963b3b6dcff0cc145a343c2a2ed820572028590b49e83edae0611944bda5`  
-原始引用行：93
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-glass-analysis-20261111/com/oplus/systemui/qs/base/res/FluidGlassResPool.java`  
+Full SHA-256: `d681963b3b6dcff0cc145a343c2a2ed820572028590b49e83edae0611944bda5`  
+Originally cited lines: 93
 
-原文件第 87–121 行：
+Source file lines 87–121:
 
 ```text
    87 |     }
@@ -1177,11 +1177,11 @@
 
 ## source-051
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-glass-analysis-20261111/com/oplus/systemui/qs/res/data/repository/QSFluidGlassRepository$special$$inlined$map$2$2.java`  
-全文 SHA-256：`bd00a83e7d5d02624053d33009680febe352011603c162a64d5874216ff09660`  
-原始引用行：60
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-glass-analysis-20261111/com/oplus/systemui/qs/res/data/repository/QSFluidGlassRepository$special$$inlined$map$2$2.java`  
+Full SHA-256: `bd00a83e7d5d02624053d33009680febe352011603c162a64d5874216ff09660`  
+Originally cited lines: 60
 
-原文件第 54–73 行：
+Source file lines 54–73:
 
 ```text
    54 |         }
@@ -1208,11 +1208,11 @@
 
 ## source-052
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-glass-analysis-20261111/com/oplusos/systemui/common/util/ShaderBlendParamHelper$$ExternalSyntheticLambda0.java`  
-全文 SHA-256：`ab9340cca98329bfeb4003de2d4aaddb98a251e65d3059e1d73ec59a541e1ca8`  
-原始引用行：12
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-glass-analysis-20261111/com/oplusos/systemui/common/util/ShaderBlendParamHelper$$ExternalSyntheticLambda0.java`  
+Full SHA-256: `ab9340cca98329bfeb4003de2d4aaddb98a251e65d3059e1d73ec59a541e1ca8`  
+Originally cited lines: 12
 
-原文件第 6–15 行：
+Source file lines 6–15:
 
 ```text
     6 |
@@ -1229,11 +1229,11 @@
 
 ## source-053
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-material-analysis-20261111/com/oplusos/systemui/common/blurability/MixColorWithShader.java`  
-全文 SHA-256：`859f8f49719176d15d1136f045d5280477ab35d65a6e637b10aa193918185515`  
-原始引用行：24
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-material-analysis-20261111/com/oplusos/systemui/common/blurability/MixColorWithShader.java`  
+Full SHA-256: `859f8f49719176d15d1136f045d5280477ab35d65a6e637b10aa193918185515`  
+Originally cited lines: 24
 
-原文件第 18–52 行：
+Source file lines 18–52:
 
 ```text
    18 |             return MixColorWithShader.EMPTY;
@@ -1275,11 +1275,11 @@
 
 ## source-054
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-material-analysis-20261111/com/oplusos/systemui/common/util/QSBlurConfigProvider.java`  
-全文 SHA-256：`3d52ded2c39c0a044b3bd9f272abb51a8b2553a4d74ef751bed0ed45c0d173e0`  
-原始引用行：20
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-material-analysis-20261111/com/oplusos/systemui/common/util/QSBlurConfigProvider.java`  
+Full SHA-256: `3d52ded2c39c0a044b3bd9f272abb51a8b2553a4d74ef751bed0ed45c0d173e0`  
+Originally cited lines: 20
 
-原文件第 14–48 行：
+Source file lines 14–48:
 
 ```text
    14 | import com.oplusos.systemui.common.blurability.MixColorWithShader;
@@ -1321,11 +1321,11 @@
 
 ## source-055
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-renderer-analysis-20261111/com/oplus/posteffect/agsl/BlurDrawableShaderBaseStringKt.java`  
-全文 SHA-256：`684f747a697102873a3efd4e05cf2987defd30363497806645bce8ddf9c3b919`  
-原始引用行：112
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-renderer-analysis-20261111/com/oplus/posteffect/agsl/BlurDrawableShaderBaseStringKt.java`  
+Full SHA-256: `684f747a697102873a3efd4e05cf2987defd30363497806645bce8ddf9c3b919`  
+Originally cited lines: 112
 
-原文件第 106–118 行：
+Source file lines 106–118:
 
 ```text
   106 |         if (z && !z2) {
@@ -1345,11 +1345,11 @@
 
 ## source-056
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-renderer-analysis-20261111/com/oplus/posteffect/agsl/BlurDrawableShaderBlendStringKt.java`  
-全文 SHA-256：`b84f0763e2da86e6f308de271eb69f3c23da76b0bf215f394e9eb8a686b6710c`  
-原始引用行：12, 50
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-renderer-analysis-20261111/com/oplus/posteffect/agsl/BlurDrawableShaderBlendStringKt.java`  
+Full SHA-256: `b84f0763e2da86e6f308de271eb69f3c23da76b0bf215f394e9eb8a686b6710c`  
+Originally cited lines: 12, 50
 
-原文件第 6–40 行：
+Source file lines 6–40:
 
 ```text
     6 | /* JADX INFO: compiled from: go/retraceme c8d3092c319854c1e1f5c3e52789e3ee1113927496398e838173c381d04d9b15 */
@@ -1389,7 +1389,7 @@
    40 |             sb.append(BLUR_DRAWABLE_SHADER_STRING_ALGORITHM_SOFT_LIGHT);
 ```
 
-原文件第 44–78 行：
+Source file lines 44–78:
 
 ```text
    44 |         }
@@ -1431,11 +1431,11 @@
 
 ## source-057
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-renderer-analysis-20261111/com/oplus/posteffect/agsl/DrawableShader.java`  
-全文 SHA-256：`5bf4acf928d24da30b47ea973fc856c68aef77d45ce7c6315bfb81e57180e926`  
-原始引用行：319
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-renderer-analysis-20261111/com/oplus/posteffect/agsl/DrawableShader.java`  
+Full SHA-256: `5bf4acf928d24da30b47ea973fc856c68aef77d45ce7c6315bfb81e57180e926`  
+Originally cited lines: 319
 
-原文件第 313–347 行：
+Source file lines 313–347:
 
 ```text
   313 |         ArrayList arrayList;
@@ -1477,11 +1477,11 @@
 
 ## source-058
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-shader-analysis-20261111/com/oplus/systemui/qs/res/data/repository/QSFluidGlassRepository.java`  
-全文 SHA-256：`581bcada02bebda247a67713eaeafa0f97e1b4aa875956aa797ab00fac8837e6`  
-原始引用行：39
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-shader-analysis-20261111/com/oplus/systemui/qs/res/data/repository/QSFluidGlassRepository.java`  
+Full SHA-256: `581bcada02bebda247a67713eaeafa0f97e1b4aa875956aa797ab00fac8837e6`  
+Originally cited lines: 39
 
-原文件第 33–67 行：
+Source file lines 33–67:
 
 ```text
    33 |     }
@@ -1523,11 +1523,11 @@
 
 ## source-059
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-shader-analysis-20261111/com/oplusos/systemui/common/util/ShaderBlendParamHelper.java`  
-全文 SHA-256：`3f931f5703894dc32d5aba8af20711a83b27d9539fd17374e2cd257a711a0e3e`  
-原始引用行：20
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-qs-shader-analysis-20261111/com/oplusos/systemui/common/util/ShaderBlendParamHelper.java`  
+Full SHA-256: `3f931f5703894dc32d5aba8af20711a83b27d9539fd17374e2cd257a711a0e3e`  
+Originally cited lines: 20
 
-原文件第 14–48 行：
+Source file lines 14–48:
 
 ```text
    14 |

@@ -1,6 +1,6 @@
 # 🚀 DesktopGo User Guide
 
-[简体中文](./USER_GUIDE.zh-CN.md) | [English](./USER_GUIDE.en.md)
+[Simplified Chinese](./USER_GUIDE.zh-CN.md) | [English](./USER_GUIDE.en.md)
 
 Supported platforms: Windows 10 / Windows 11
 
@@ -16,7 +16,7 @@ Download links:
 Install steps:
 
 1. Download and run the latest installer. A single installer ships both Simplified Chinese and English resources.
-2. Every run of the installer starts with a language dialog. Pick "中文(简体)" or "English" and the rest of the wizard uses that language; cancelling the dialog exits without writing any files.
+2. Every run of the installer starts with a language dialog. Pick "Simplified Chinese" or "English" and the rest of the wizard uses that language; cancelling the dialog exits without writing any files.
 3. If Everything is not installed on your machine yet, keep the "Install Everything" option enabled.
 4. After installation, press `Ctrl+Space` to open DesktopGo.
 

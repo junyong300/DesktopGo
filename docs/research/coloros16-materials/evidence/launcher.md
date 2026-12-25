@@ -1,14 +1,14 @@
-# 桌面证据摘录
+# Launcher Evidence Excerpts
 
-归档日期：2026-11-11。保留原始行号及引用附近上下文；不是完整反编译副本，不代表运行观察。全文 SHA-256、摘录范围及来源见 [sources.json](sources.json)。较长 shader 字符串保留原始 Java 转义。
+Archived on 2026-11-11. Original line numbers and the context around each citation are preserved; this is not a complete decompiled copy and does not represent runtime observation. Full SHA-256 hashes, excerpt ranges, and sources are in [sources.json](sources.json). Longer shader strings retain their original Java escaping.
 
 ## source-001
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/drawable/folder_icon_bg.xml`  
-全文 SHA-256：`ef848aa8eeac86cf118ab0f21d87f75a31a622818ca8592d86ae74bd22147af0`  
-原始引用行：3
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/drawable/folder_icon_bg.xml`  
+Full SHA-256: `ef848aa8eeac86cf118ab0f21d87f75a31a622818ca8592d86ae74bd22147af0`  
+Originally cited lines: 3
 
-原文件第 1–6 行：
+Source file lines 1–6:
 
 ```text
     1 | <?xml version="1.0" encoding="utf-8"?>
@@ -21,11 +21,11 @@
 
 ## source-002
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/drawable/hotseat_bg.xml`  
-全文 SHA-256：`6287bbb0fbcc840aa9f99e77bd17c74f1020947825890a28348cec8ff2ac1e82`  
-原始引用行：4
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/drawable/hotseat_bg.xml`  
+Full SHA-256: `6287bbb0fbcc840aa9f99e77bd17c74f1020947825890a28348cec8ff2ac1e82`  
+Originally cited lines: 4
 
-原文件第 1–9 行：
+Source file lines 1–9:
 
 ```text
     1 | <?xml version="1.0" encoding="utf-8"?>
@@ -41,11 +41,11 @@
 
 ## source-003
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/drawable/launcher_folder_content_background.xml`  
-全文 SHA-256：`179195bb8e5cdb7d97187a5940aee9c7026af6d9b1608aeca8caab1e45e1f821`  
-原始引用行：3
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/drawable/launcher_folder_content_background.xml`  
+Full SHA-256: `179195bb8e5cdb7d97187a5940aee9c7026af6d9b1608aeca8caab1e45e1f821`  
+Originally cited lines: 3
 
-原文件第 1–9 行：
+Source file lines 1–9:
 
 ```text
     1 | <?xml version="1.0" encoding="utf-8"?>
@@ -61,11 +61,11 @@
 
 ## source-004
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/layout/oplus_user_folder_icon_normalized.xml`  
-全文 SHA-256：`ce566cde0c64816a988bbacb9bb6380823b361d16b28a4ab886d4564e4463bc2`  
-原始引用行：63
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/layout/oplus_user_folder_icon_normalized.xml`  
+Full SHA-256: `ce566cde0c64816a988bbacb9bb6380823b361d16b28a4ab886d4564e4463bc2`  
+Originally cited lines: 63
 
-原文件第 57–91 行：
+Source file lines 57–91:
 
 ```text
    57 |         android:clipChildren="false"
@@ -107,11 +107,11 @@
 
 ## source-005
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/values-night/colors.xml`  
-全文 SHA-256：`e7f2f0a180f3e430293d8f1d7ebf24c9ee9d81838a7c2ef700c5b8607f9d48ec`  
-原始引用行：499, 500, 522, 590
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/values-night/colors.xml`  
+Full SHA-256: `e7f2f0a180f3e430293d8f1d7ebf24c9ee9d81838a7c2ef700c5b8607f9d48ec`  
+Originally cited lines: 499, 500, 522, 590
 
-原文件第 493–550 行：
+Source file lines 493–550:
 
 ```text
   493 |     <color name="drop_bar_enter_color_dark">#8a999999</color>
@@ -174,7 +174,7 @@
   550 |     <color name="launcher_edit_shortcut_bg_color_third_theme">#555555</color>
 ```
 
-原文件第 584–618 行：
+Source file lines 584–618:
 
 ```text
   584 |     <color name="mock_webpage_url_bar">#202124</color>
@@ -216,11 +216,11 @@
 
 ## source-006
 
-原文件：`D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/values/colors.xml`  
-全文 SHA-256：`a1939693a14a285dd7942dd90c609cf02b7b9db810f00dcc82a6418f5b6a0a9a`  
-原始引用行：1744, 2379, 2380
+Source file: `D:/Project/other/ColorOS16/analysis/decoded/OplusLauncher/resources/res/values/colors.xml`  
+Full SHA-256: `a1939693a14a285dd7942dd90c609cf02b7b9db810f00dcc82a6418f5b6a0a9a`  
+Originally cited lines: 1744, 2379, 2380
 
-原文件第 1738–1772 行：
+Source file lines 1738–1772:
 
 ```text
  1738 |     <color name="home_settings_thumb_off_color">@android:color/system_neutral2_100</color>
@@ -260,7 +260,7 @@
  1772 |     <color name="launcher_alert_panel_bg_color">#ffffffff</color>
 ```
 
-原文件第 2373–2408 行：
+Source file lines 2373–2408:
 
 ```text
  2373 |     <color name="notification_icon_default_color">#757575</color>
@@ -303,11 +303,11 @@
 
 ## source-016
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/launcher-material/com/android/launcher3/folder/big/BigFolderUtil.java`  
-全文 SHA-256：`9026615e9059577a0450770b9496c942098775f9854d2161fc98393ad12e68bb`  
-原始引用行：36
+Source file: `D:/Project/other/ColorOS16/analysis/focused/launcher-material/com/android/launcher3/folder/big/BigFolderUtil.java`  
+Full SHA-256: `9026615e9059577a0450770b9496c942098775f9854d2161fc98393ad12e68bb`  
+Originally cited lines: 36
 
-原文件第 30–64 行：
+Source file lines 30–64:
 
 ```text
    30 |     private static final String TAG = "BigFolderUtil";
@@ -349,11 +349,11 @@
 
 ## source-017
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/launcher-material/com/android/launcher3/hotseat/expand/ExpandUtils.java`  
-全文 SHA-256：`589f197be1daab359de2147e23fa3d09457249979ab729b5b780cfaa3547df8d`  
-原始引用行：954
+Source file: `D:/Project/other/ColorOS16/analysis/focused/launcher-material/com/android/launcher3/hotseat/expand/ExpandUtils.java`  
+Full SHA-256: `589f197be1daab359de2147e23fa3d09457249979ab729b5b780cfaa3547df8d`  
+Originally cited lines: 954
 
-原文件第 948–982 行：
+Source file lines 948–982:
 
 ```text
   948 |     }
@@ -395,11 +395,11 @@
 
 ## source-018
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/launcher-material/com/android/launcher3/uioverrides/states/blurdrawable/BlurMaterialColor.java`  
-全文 SHA-256：`05e2bfbe838e37e4cfaf2dcb2fd902aabbc8c008a2d77d2fe00ae3835973a781`  
-原始引用行：10
+Source file: `D:/Project/other/ColorOS16/analysis/focused/launcher-material/com/android/launcher3/uioverrides/states/blurdrawable/BlurMaterialColor.java`  
+Full SHA-256: `05e2bfbe838e37e4cfaf2dcb2fd902aabbc8c008a2d77d2fe00ae3835973a781`  
+Originally cited lines: 10
 
-原文件第 4–35 行：
+Source file lines 4–35:
 
 ```text
     4 | import kotlin.Metadata;
@@ -438,11 +438,11 @@
 
 ## source-019
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/launcher/com/android/launcher/theme/LauncherIconConfig.java`  
-全文 SHA-256：`e1f157f505666678cadbcbc456f46e5cadb971d7f9f668252a55425d22a12f3c`  
-原始引用行：201
+Source file: `D:/Project/other/ColorOS16/analysis/focused/launcher/com/android/launcher/theme/LauncherIconConfig.java`  
+Full SHA-256: `e1f157f505666678cadbcbc456f46e5cadb971d7f9f668252a55425d22a12f3c`  
+Originally cited lines: 201
 
-原文件第 195–229 行：
+Source file lines 195–229:
 
 ```text
   195 |     private static void initCheck() {
@@ -484,11 +484,11 @@
 
 ## source-020
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/launcher/com/android/launcher3/folder/OplusFolderAnimationManager.java`  
-全文 SHA-256：`c8a19106858f2571f3be6ca5fb20c588624e9c046c92845990cb61e7988743d4`  
-原始引用行：677
+Source file: `D:/Project/other/ColorOS16/analysis/focused/launcher/com/android/launcher3/folder/OplusFolderAnimationManager.java`  
+Full SHA-256: `c8a19106858f2571f3be6ca5fb20c588624e9c046c92845990cb61e7988743d4`  
+Originally cited lines: 677
 
-原文件第 671–705 行：
+Source file lines 671–705:
 
 ```text
   671 |     public void clearChildTempState() {
@@ -530,11 +530,11 @@
 
 ## source-021
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/launcher/com/android/launcher3/OplusHotseat.java`  
-全文 SHA-256：`f8025c49ceea9cbc13463f316379de3892ca564529959ff85217d36cb0c95eef`  
-原始引用行：443, 1500
+Source file: `D:/Project/other/ColorOS16/analysis/focused/launcher/com/android/launcher3/OplusHotseat.java`  
+Full SHA-256: `f8025c49ceea9cbc13463f316379de3892ca564529959ff85217d36cb0c95eef`  
+Originally cited lines: 443, 1500
 
-原文件第 437–471 行：
+Source file lines 437–471:
 
 ```text
   437 |         if (!bottomSearchManager.oplusFeatureSupport(((ViewGroup) this).mContext) || (bottomView = bottomSearchManager.getBottomView()) == null) {
@@ -574,7 +574,7 @@
   471 |             }
 ```
 
-原文件第 1494–1528 行：
+Source file lines 1494–1528:
 
 ```text
  1494 |     public void setCellDimensionsAndNotFix(int i10, int i11) {
@@ -616,11 +616,11 @@
 
 ## source-022
 
-原文件：`D:/Project/other/ColorOS16/analysis/focused/launcher/com/android/launcher3/uioverrides/states/blurdrawable/OplusBlurProperties.java`  
-全文 SHA-256：`7c01a6d26a43107ed324f8d7a7f05736c70950821f4ea022f446094d56b3756a`  
-原始引用行：350, 822
+Source file: `D:/Project/other/ColorOS16/analysis/focused/launcher/com/android/launcher3/uioverrides/states/blurdrawable/OplusBlurProperties.java`  
+Full SHA-256: `7c01a6d26a43107ed324f8d7a7f05736c70950821f4ea022f446094d56b3756a`  
+Originally cited lines: 350, 822
 
-原文件第 344–378 行：
+Source file lines 344–378:
 
 ```text
   344 |             RenderEffect renderEffectCreateBlurEffect = RenderEffect.createBlurEffect(start, end, Shader.TileMode.MIRROR);
@@ -660,7 +660,7 @@
   378 |             if (OplusBlurProperties.mSysMaterialBlurSwitchEnable) {
 ```
 
-原文件第 816–850 行：
+Source file lines 816–850:
 
 ```text
   816 |                 }
@@ -702,11 +702,11 @@
 
 ## source-030
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-folder-material-detail-20261111/com/android/launcher/views/AGSLGradientStrokeParam.java`  
-全文 SHA-256：`b5737c1d3b7ea17aa8d5b03552bacdc20f945debd60d749e4e5d67274251cd69`  
-原始引用行：583
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-folder-material-detail-20261111/com/android/launcher/views/AGSLGradientStrokeParam.java`  
+Full SHA-256: `b5737c1d3b7ea17aa8d5b03552bacdc20f945debd60d749e4e5d67274251cd69`  
+Originally cited lines: 583
 
-原文件第 577–586 行：
+Source file lines 577–586:
 
 ```text
   577 |         this.farLineFadeTowardsCenter1 = f25;
@@ -723,11 +723,11 @@
 
 ## source-031
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-folder-material-detail-20261111/com/android/launcher/views/TextureStrokeController.java`  
-全文 SHA-256：`d08c871f4dd01c43acce45a20f88350edee98e142227d8437359282b7ab0cfaf`  
-原始引用行：38
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-folder-material-detail-20261111/com/android/launcher/views/TextureStrokeController.java`  
+Full SHA-256: `d08c871f4dd01c43acce45a20f88350edee98e142227d8437359282b7ab0cfaf`  
+Originally cited lines: 38
 
-原文件第 32–66 行：
+Source file lines 32–66:
 
 ```text
    32 | /* JADX INFO: compiled from: TextureStrokeController.kt */
@@ -769,11 +769,11 @@
 
 ## source-032
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-folder-material-detail-20261111/com/android/launcher3/folder/OplusPreviewBackground.java`  
-全文 SHA-256：`4780549ebcde766904b1b9c9ab86688feb87fe4b7431f3118bebd45d20f0721c`  
-原始引用行：263, 732
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-folder-material-detail-20261111/com/android/launcher3/folder/OplusPreviewBackground.java`  
+Full SHA-256: `4780549ebcde766904b1b9c9ab86688feb87fe4b7431f3118bebd45d20f0721c`  
+Originally cited lines: 263, 732
 
-原文件第 257–291 行：
+Source file lines 257–291:
 
 ```text
   257 |         int spanX;
@@ -813,7 +813,7 @@
   291 |             this.mBlurProp.setBlurCornerRadius(this.mRadius, true, CommonUtils.getItemInfo(view));
 ```
 
-原文件第 726–760 行：
+Source file lines 726–760:
 
 ```text
   726 |
@@ -855,11 +855,11 @@
 
 ## source-033
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-folder-material-reference-20261111/com/android/launcher3/uioverrides/states/blurdrawable/LayerBlurDrawable.java`  
-全文 SHA-256：`4e8cda390efc69706785aa3660d97252a7c2adad8748772d8a3f42488ac0c7ea`  
-原始引用行：116, 380, 427, 624
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-folder-material-reference-20261111/com/android/launcher3/uioverrides/states/blurdrawable/LayerBlurDrawable.java`  
+Full SHA-256: `4e8cda390efc69706785aa3660d97252a7c2adad8748772d8a3f42488ac0c7ea`  
+Originally cited lines: 116, 380, 427, 624
 
-原文件第 110–144 行：
+Source file lines 110–144:
 
 ```text
   110 |     public static final class Companion {
@@ -899,7 +899,7 @@
   144 |                 gradientDrawable.setColor(LayerBlurDrawable.INSTANCE.getDefaultBgColor(context));
 ```
 
-原文件第 374–408 行：
+Source file lines 374–408:
 
 ```text
   374 |
@@ -939,7 +939,7 @@
   408 |     }
 ```
 
-原文件第 421–455 行：
+Source file lines 421–455:
 
 ```text
   421 |         }
@@ -979,7 +979,7 @@
   455 |     public final void setIgnorePageScrollBlurAnim(boolean isIgnore) {
 ```
 
-原文件第 618–652 行：
+Source file lines 618–652:
 
 ```text
   618 |         Intrinsics.checkNotNullParameter(mBlurDrawable, "mBlurDrawable");
@@ -1021,11 +1021,11 @@
 
 ## source-034
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-backend-analysis-20261111/com/oplus/posteffect/BlurDrawable.java`  
-全文 SHA-256：`e5bc79ddf26dbd5975472ebda14af4332318b43ad51813b27d750bb01fdcd3d8`  
-原始引用行：68
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-backend-analysis-20261111/com/oplus/posteffect/BlurDrawable.java`  
+Full SHA-256: `e5bc79ddf26dbd5975472ebda14af4332318b43ad51813b27d750bb01fdcd3d8`  
+Originally cited lines: 68
 
-原文件第 62–74 行：
+Source file lines 62–74:
 
 ```text
    62 |
@@ -1045,11 +1045,11 @@
 
 ## source-035
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-backend-analysis-20261111/com/oplus/posteffect/BlurParam.java`  
-全文 SHA-256：`8778234f2c109f58a5b563b387d99b2ac2299aef0c0d6de4997ce3a085e57000`  
-原始引用行：346, 436
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-backend-analysis-20261111/com/oplus/posteffect/BlurParam.java`  
+Full SHA-256: `8778234f2c109f58a5b563b387d99b2ac2299aef0c0d6de4997ce3a085e57000`  
+Originally cited lines: 346, 436
 
-原文件第 340–374 行：
+Source file lines 340–374:
 
 ```text
   340 |     }
@@ -1089,7 +1089,7 @@
   374 |         float f19 = fBlue;
 ```
 
-原文件第 430–439 行：
+Source file lines 430–439:
 
 ```text
   430 |         setMaterialParams(mode, topLayerColor, bottomLayerColor);
@@ -1106,11 +1106,11 @@
 
 ## source-036
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-continuous-analysis-20261111/com/oplus/posteffect/drawable/ContinuousBlurDrawable.java`  
-全文 SHA-256：`c9d0dfd704b4724a9f23002d0c018716bd5f53245fd065beafa372a5582d0f40`  
-原始引用行：83, 164
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-continuous-analysis-20261111/com/oplus/posteffect/drawable/ContinuousBlurDrawable.java`  
+Full SHA-256: `c9d0dfd704b4724a9f23002d0c018716bd5f53245fd065beafa372a5582d0f40`  
+Originally cited lines: 83, 164
 
-原文件第 77–111 行：
+Source file lines 77–111:
 
 ```text
    77 |         if ((i10 & 1) != 0) {
@@ -1150,7 +1150,7 @@
   111 |                 }
 ```
 
-原文件第 158–192 行：
+Source file lines 158–192:
 
 ```text
   158 |
@@ -1192,11 +1192,11 @@
 
 ## source-037
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-dark-icons-analysis-20261111/com/android/launcher3/folder/OplusFolder.java`  
-全文 SHA-256：`d08a8bf6667136526f939d580acc7417990a09b0bed81c18bd6ddb759d4b5cf9`  
-原始引用行：1550
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-dark-icons-analysis-20261111/com/android/launcher3/folder/OplusFolder.java`  
+Full SHA-256: `d08a8bf6667136526f939d580acc7417990a09b0bed81c18bd6ddb759d4b5cf9`  
+Originally cited lines: 1550
 
-原文件第 1544–1578 行：
+Source file lines 1544–1578:
 
 ```text
  1544 |         }
@@ -1238,11 +1238,11 @@
 
 ## source-038
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-dark-icons-analysis-20261111/com/oplus/uxicon/ui/morphicon/StylePrefixAdapter.java`  
-全文 SHA-256：`e569fd77207eb8f503626383de288bf1e3bb3a0aca77cf50725cf1bcc4183633`  
-原始引用行：32
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-dark-icons-analysis-20261111/com/oplus/uxicon/ui/morphicon/StylePrefixAdapter.java`  
+Full SHA-256: `e569fd77207eb8f503626383de288bf1e3bb3a0aca77cf50725cf1bcc4183633`  
+Originally cited lines: 32
 
-原文件第 26–35 行：
+Source file lines 26–35:
 
 ```text
    26 |         if (iconConfig.getTheme() == 7) {
@@ -1259,11 +1259,11 @@
 
 ## source-039
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-dark-icons-analysis-20261111/com/oplus/uxicon/ui/util/UxIconLoaderUtil.java`  
-全文 SHA-256：`03c6a8fb8420378110a83afb5d9b737c27c27bbe1afdac7698ea349d53ef6163`  
-原始引用行：83, 2400, 2434, 2804
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-dark-icons-analysis-20261111/com/oplus/uxicon/ui/util/UxIconLoaderUtil.java`  
+Full SHA-256: `03c6a8fb8420378110a83afb5d9b737c27c27bbe1afdac7698ea349d53ef6163`  
+Originally cited lines: 83, 2400, 2434, 2804
 
-原文件第 77–111 行：
+Source file lines 77–111:
 
 ```text
    77 | import java.util.function.Function;
@@ -1303,7 +1303,7 @@
   111 |     private String[] mSpecialStylePrefixArray;
 ```
 
-原文件第 2394–2462 行：
+Source file lines 2394–2462:
 
 ```text
  2394 |     }
@@ -1377,7 +1377,7 @@
  2462 |         boolean zIsDarkRedraw = isDarkRedraw(morphIconInfo.getIconConfig(), context);
 ```
 
-原文件第 2798–2832 行：
+Source file lines 2798–2832:
 
 ```text
  2798 |         canvas.clipPath(pathA);
@@ -1419,11 +1419,11 @@
 
 ## source-040
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-icons-analysis-20261111/com/oplus/uxicon/ui/morphicon/BuildInThemeIconLoaderFactory.java`  
-全文 SHA-256：`41c0fa30e24659fc4551b71822d56cc1d8c19fd03e6c79681d391a768ef73d3d`  
-原始引用行：73, 77, 218, 238
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-icons-analysis-20261111/com/oplus/uxicon/ui/morphicon/BuildInThemeIconLoaderFactory.java`  
+Full SHA-256: `41c0fa30e24659fc4551b71822d56cc1d8c19fd03e6c79681d391a768ef73d3d`  
+Originally cited lines: 73, 77, 218, 238
 
-原文件第 67–105 行：
+Source file lines 67–105:
 
 ```text
    67 |         Canvas canvas = new Canvas(bitmapCreateBitmap);
@@ -1467,7 +1467,7 @@
   105 |         File file2 = null;
 ```
 
-原文件第 212–266 行：
+Source file lines 212–266:
 
 ```text
   212 |                 tA = str2;
@@ -1529,11 +1529,11 @@
 
 ## source-041
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-icons-analysis-20261111/com/oplus/uxicon/ui/util/UxIconResPathUtil.java`  
-全文 SHA-256：`619e9e4ecf26f679880d836452677081464aee6ae1bec48d11448e6ded7dbad2`  
-原始引用行：16
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-launcher-icons-analysis-20261111/com/oplus/uxicon/ui/util/UxIconResPathUtil.java`  
+Full SHA-256: `619e9e4ecf26f679880d836452677081464aee6ae1bec48d11448e6ded7dbad2`  
+Originally cited lines: 16
 
-原文件第 10–44 行：
+Source file lines 10–44:
 
 ```text
    10 |     public static final String MY_CARRIER_FILE_PATH = "/my_carrier/media/theme/uxicons/";
@@ -1575,11 +1575,11 @@
 
 ## source-042
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-material-shader-20261111/com/oplus/posteffect/agsl/BlurDrawableShader.java`  
-全文 SHA-256：`3ae398a64d9733327875cec68664916e55677333fa4fc3fab047f56ee7d48a61`  
-原始引用行：68, 218
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-material-shader-20261111/com/oplus/posteffect/agsl/BlurDrawableShader.java`  
+Full SHA-256: `3ae398a64d9733327875cec68664916e55677333fa4fc3fab047f56ee7d48a61`  
+Originally cited lines: 68, 218
 
-原文件第 62–96 行：
+Source file lines 62–96:
 
 ```text
    62 |         BlurDrawableShaderBaseStringKt.appendShaderString$default(sb2, 0, 0, false, null, 8, null);
@@ -1619,7 +1619,7 @@
    96 |         }
 ```
 
-原文件第 212–246 行：
+Source file lines 212–246:
 
 ```text
   212 |         if ((i10 & 1) != 0) {
@@ -1661,11 +1661,11 @@
 
 ## source-043
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-material-shader-20261111/com/oplus/posteffect/agsl/BlurDrawableShaderBaseStringKt.java`  
-全文 SHA-256：`fd5b39812c4f75049b322d7387451cb5a86883d011b6f4d9b45c83a3a49768af`  
-原始引用行：14
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-material-shader-20261111/com/oplus/posteffect/agsl/BlurDrawableShaderBaseStringKt.java`  
+Full SHA-256: `fd5b39812c4f75049b322d7387451cb5a86883d011b6f4d9b45c83a3a49768af`  
+Originally cited lines: 14
 
-原文件第 8–42 行：
+Source file lines 8–42:
 
 ```text
     8 | /* JADX INFO: compiled from: BlurDrawableShaderBaseString.kt */
@@ -1707,11 +1707,11 @@
 
 ## source-044
 
-原文件：`D:/Project/SelfProject/DesktopGo/build-script/coloros-material-shader-20261111/com/oplus/posteffect/agsl/BlurDrawableShaderBlendStringKt.java`  
-全文 SHA-256：`48aa153c809b857423ecb5fb41c4f84d1d2b6dc5f1ebc79d9f8e23372562d510`  
-原始引用行：69
+Source file: `D:/Project/SelfProject/DesktopGo/build-script/coloros-material-shader-20261111/com/oplus/posteffect/agsl/BlurDrawableShaderBlendStringKt.java`  
+Full SHA-256: `48aa153c809b857423ecb5fb41c4f84d1d2b6dc5f1ebc79d9f8e23372562d510`  
+Originally cited lines: 69
 
-原文件第 63–97 行：
+Source file lines 63–97:
 
 ```text
    63 |         StringBuilder sb3 = new StringBuilder();

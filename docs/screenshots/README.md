@@ -1,18 +1,18 @@
 # Screenshots
 
-根目录 [`README.md`](../../README.md) 和 [`README.en.md`](../../README.en.md) 目前直接渲染这里的 SVG 占位图：
+The root [`README.md`](../../README.md) currently renders the SVG placeholder images in this directory directly:
 
 - `launchpad-main.svg`
 - `search-panel.svg`
 - `settings-overview.svg`
 
-后续如果要替换成真实截图，有两种方式：
+If these are later replaced with real screenshots, there are two approaches:
 
-1. 直接保留同名文件，把 SVG 内容替换成真实导出的 SVG
-2. 新增 PNG 文件，再把 README 里的 `src` 路径改成对应的 PNG
+1. Keep the same file names and replace the SVG contents with real exported SVGs
+2. Add PNG files, then change the `src` paths in the README to the corresponding PNGs
 
-建议：
+Recommendations:
 
-- 优先统一宽高比例，避免 README 版式跳动
-- 主界面建议使用宽图，搜索页和设置页建议使用半宽图
-- 如果需要演示动效，可额外补一个 `launchpad-demo.gif`
+- Prefer a consistent aspect ratio first, so the README layout does not jump
+- Use a wide image for the main screen; use half-width images for the search and settings pages
+- If animated demos are needed, add a `launchpad-demo.gif` as well

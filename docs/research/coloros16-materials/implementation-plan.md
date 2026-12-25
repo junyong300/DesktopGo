@@ -1,100 +1,100 @@
-# DesktopGo 柔雾材质后续实现方案
+# DesktopGo Soft-Mist Material Subsequent Implementation Plan
 
-日期：2026-11-11。**执行状态：第4节 Launcher 基准已实施；后续按外观参考与透色反馈适配，两种主题均改为模糊壁纸与半透明中性色混合，第5节通知式配方仍未接入。**事实依据见 [分析总报告](analysis.md)、[桌面报告](launcher.md) 和 [系统卡片报告](systemui.md)，当前算法与验证见 [柔雾实现记录](../../coloros-folder-material.md)。以下保留最初方案的目标、选择条件与验收约束，不将后续适配参数改写成原生事实。
+Date: 2026-11-11. **Execution status: Section 4 Launcher baseline implemented; subsequently adapted according to visual references and translucency feedback, with both themes changed to blending blurred wallpaper with semi-transparent neutral color; Section 5 notification-style recipe still not integrated.** Factual basis is in [Analysis Summary Report](analysis.md), [Desktop Report](launcher.md), and [System Card Report](systemui.md), and current algorithm and verification are in [Soft-Mist Implementation Record](../../coloros-folder-material.md). The original plan's targets, selection conditions, and acceptance constraints are retained below; subsequent adaptation parameters are not rewritten as native facts.
 
-基准阶段已执行：删除附加雾色函数及调用、移除浅深色整面渐变、将 CSS 与同步器统一为单层纹理，并更新相关公式与渲染测试。后续保留 `applyLauncherFolderMaterialColors` 作为原生参照，产品入口共享混合逻辑：浅色为 60% 模糊壁纸与 40% 中性浅灰，深色为 50% 模糊壁纸与 50% 近黑。两种主题的回退同步为各自的半透明罩层；成功纹理已包含背景，不再降低纹理或容器 opacity。明确的浅色参考及后续深色透色反馈推翻了此前压缩背景差异的方向，当前目标是恢复背景的明暗和透色，参数仍属于适配。圆角、布局、筛选玻璃、焦点轮廓和设置兼容值保持现有行为。证据摘录是归档时快照，不随实现改动重写。
+Baseline phase executed: deleted the additional mist-color function and its calls, removed light and dark full-surface gradients, unified CSS and the synchronizer to a single-layer texture, and updated related formulas and rendering tests. Subsequently, `applyLauncherFolderMaterialColors` is retained as the native reference, while the product entry shares blending logic: light is 60% blurred wallpaper with 40% neutral light gray, dark is 50% blurred wallpaper with 50% near-black. Both themes' fallbacks are synchronized to their respective semi-transparent veils; successful texture already includes the background, so texture or container opacity is no longer reduced. The explicit light reference and subsequent dark translucency feedback overturned the previous direction of compressing background differences; the current goal is to restore background light/dark and translucency, with parameters still belonging to adaptation. Corner radius, layout, screening glass, focus outlines, and setting compatibility values keep their existing behavior. Evidence excerpts are archival-time snapshots and are not rewritten as implementation changes.
 
-## 1. 先确定要还原的表面
+## 1. First Determine Which Surface to Reproduce
 
-当前用户原始目标是桌面文件夹材质，并要求文件夹、Dock、搜索框一致。因此推荐先以 **Launcher 文件夹的正常模糊分支**建立可解释的基准；不要因为通知卡片更黑，就暗中换成通知配方。
+The user's original goal was desktop folder material, requiring folders, Dock, and the search box to be consistent. Therefore the recommendation is to first establish an explainable baseline from the **Launcher folder's normal blur branch**; do not secretly switch to the notification recipe just because notification cards are darker.
 
-| 实现目标                     | 应用方法                                                                     | 必须明确的边界                                                |
-| ---------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| 对齐 Launcher 文件夹正常模糊 | 保留已核实的日夜两步公式，去除无原生依据的附加雾色和整面渐变，复查取样与分支 | 不能承诺必然更黑；该深色公式会抬起极暗部                      |
-| 采用通知式深色观感           | 将 SystemUI 四步配方作为独立的候选材质策略，浅深色均有明确规则               | 这是借鉴系统通知的 DesktopGo 设计，不是 Launcher 文件夹原配方 |
-| 确认目标设备走普通背景分支   | 按证据实现半透明底色及无模糊状态                                             | 不能假装该分支仍有高斯模糊，也不能将回退黑色再叠到正常材质上  |
+| Implementation target | Approach | Boundary that must be made explicit |
+| --- | --- | --- |
+| Align with Launcher folder normal blur | Retain the verified day/night two-step formula, remove additional mist colors and full-surface gradients without native basis, and re-examine sampling and branches | Cannot promise it will necessarily be darker; the dark formula raises the darkest tones |
+| Adopt notification-style dark appearance | Use the SystemUI four-step recipe as an independent candidate material strategy, with explicit rules for both light and dark | This is a DesktopGo design borrowing from system notifications, not the Launcher folder's original recipe |
+| Confirm the target device takes the ordinary background branch | Implement semi-transparent base colors and the no-blur state per evidence | Cannot pretend this branch still has Gaussian blur, nor stack fallback black on top of normal material |
 
-本方案建议先做第一项。若后续目标明确转为“深炭灰系统卡片”，再实现第二项；不需要为研究比较立即增加用户设置、持久化字段或新的材质名称。候选策略可以先由纯函数和测试固定输入比较，最终只接入选定的行为。
+This plan recommends the first item first. If the target later clearly becomes "dark charcoal system cards," then implement the second item; there is no need to immediately add user settings, persistence fields, or new material names for research comparison. A candidate strategy can first be fixed by pure functions and tests with fixed inputs, and only the selected behavior is integrated.
 
-## 2. 保留的产品要求
+## 2. Product Requirements to Retain
 
-- 文件夹圆角、连续曲率、尺寸、图标布局和点击区域沿用现有实现。
-- 文件夹、Dock、顶部搜索框继续共享一个材质策略和同一套纹理生成流程；不同位置按各自下方壁纸取样。
-- 搜索框外层负责画材质，输入框保持透明；保留筛选按钮自身的玻璃底色、边框和悬停样式。
-- 焦点轮廓继续贴合表面，`outline-offset: 0`；不得引入焦点环与表面间的空隙。
-- 用户可见名称保持“柔雾”。现有持久化值 `coloros` 只作为兼容标识保留，不因本次研究自动迁移。
-- 打开后的文件夹面板、搜索结果面板、筛选菜单以及普通应用图标不纳入这次材质修改。
-- 不将原生条件高光替换为所有状态常驻的明显白框；保留拖拽、键盘焦点等功能性提示。
+- Folder corner radius, continuous curvature, size, icon layout, and click regions follow the existing implementation.
+- Folders, Dock, and the top search box continue to share one material strategy and the same texture-generation process; different positions sample the wallpaper beneath each.
+- The search box outer layer draws the material, while the input remains transparent; retain the filter button's own glass base color, border, and hover style.
+- The focus outline continues to fit the surface, with `outline-offset: 0`; no gap between the focus ring and the surface must be introduced.
+- The user-visible name remains "柔雾" (Soft Mist). The existing persistence value `coloros` is retained only as a compatibility identifier and is not automatically migrated by this research.
+- Opened folder panels, search result panels, filter menus, and ordinary app icons are not included in this material change.
+- Do not replace native conditional highlights with a prominent white frame present in all states; retain functional hints such as dragging and keyboard focus.
 
-## 3. 在现有模块中实现
+## 3. Implement in Existing Modules
 
-| 现有文件                                                                      | 职责                                             | 后续改动应放在哪里                                                                        |
-| ----------------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| [folderMaterialPolicy.ts](../../../src/lib/folderMaterialPolicy.ts)           | 设置值校验、壁纸明暗分支、原生参数、几何映射     | 固定配方及明确的策略选择；保留兼容值，不把主题判断复制进各组件                            |
-| [folderMaterialColor.ts](../../../src/lib/folderMaterialColor.ts)             | 无 DOM 的纯颜色变换                              | 原生混色公式；去除或隔离 DesktopGo 附加层；如采用通知配方，在此或一个内聚的相邻纯模块实现 |
-| [folderMaterialTexture.ts](../../../src/lib/folderMaterialTexture.ts)         | Canvas 取景、边缘扩展、模糊、混色和编码          | 统一一次生成流程；不要在文件夹、Dock、搜索组件分别创建 Canvas                             |
-| [folderMaterialSurfaceSync.ts](../../../src/lib/folderMaterialSurfaceSync.ts) | 纹理生命周期、主题刷新、坐标对齐、运动与门户副本 | 更新缓存键和共享表面；只负责绘制同步，不编码颜色规则                                      |
-| [folderMaterialAppearance.ts](../../../src/lib/folderMaterialAppearance.ts)   | 壁纸解码、明暗采样、取消和失败恢复               | 保留异步生命周期；诊断主题、壁纸与回退分支                                                |
-| [folder-material.css](../../../src/styles/folder-material.css)                | 表面规则、回退底色、辅助显示和焦点               | 移除无依据的明暗层，保留几何、焦点、筛选玻璃与辅助显示规则                                |
+| Existing file | Responsibility | Where subsequent changes should go |
+| --- | --- | --- |
+| [folderMaterialPolicy.ts](../../../src/lib/folderMaterialPolicy.ts) | Setting value validation, wallpaper light/dark branches, native parameters, geometry mapping | Fixed recipes and explicit strategy selection; retain compatibility values and do not copy theme judgments into each component |
+| [folderMaterialColor.ts](../../../src/lib/folderMaterialColor.ts) | DOM-free pure color transforms | Native blending formulas; remove or isolate DesktopGo additional layers; if adopting the notification recipe, implement it here or in a cohesive adjacent pure module |
+| [folderMaterialTexture.ts](../../../src/lib/folderMaterialTexture.ts) | Canvas framing, edge extension, blur, blending, and encoding | One unified generation process; do not create a Canvas separately in folder, Dock, and search components |
+| [folderMaterialSurfaceSync.ts](../../../src/lib/folderMaterialSurfaceSync.ts) | Texture lifecycle, theme refresh, coordinate alignment, motion, and portal copies | Update cache keys and shared surfaces; handle drawing synchronization only, not color rules encoding |
+| [folderMaterialAppearance.ts](../../../src/lib/folderMaterialAppearance.ts) | Wallpaper decoding, light/dark sampling, cancellation, and failure recovery | Retain async lifecycle; diagnose theme, wallpaper, and fallback branches |
+| [folder-material.css](../../../src/styles/folder-material.css) | Surface rules, fallback base colors, auxiliary display, and focus | Remove unsupported light/dark layers, retaining geometry, focus, filter glass, and auxiliary display rules |
 
-仅为 Launcher 基准修正时，不需要新抽象。若引入多步通知配方，只有在现有颜色模块开始承担明显不同职责时再拆出混色算法模块；视图不能反向成为共享颜色规则的依赖。
+For a Launcher-baseline-only correction, no new abstraction is needed. If a multi-step notification recipe is introduced, split out a blending-algorithm module only when the existing color module begins to assume clearly different responsibilities; views must not become the reverse dependency of shared color rules.
 
-归档时的实现状态：深色额外 veil 已关闭，CSS 深色渐变也已关闭；浅色仍有 RGB224、18% 中性层和顶部白7%/底部黑5.5%渐变。当前模糊32 CSS px、纹理最长边1024均为 DesktopGo 适配值。
+Implementation state at archival: the dark extra veil was already disabled, and the CSS dark gradient was also disabled; light still had RGB224, an 18% neutral layer, and a top white 7%/bottom black 5.5% gradient. Current blur 32 CSS px and texture longest side 1024 are both DesktopGo adaptation values.
 
-## 4. Launcher 基准方案
+## 4. Launcher Baseline Plan
 
-### 4.1 配方与顺序
+### 4.1 Recipe and Order
 
-以下为 Android ARGB，先转换为归一化 RGB 和 alpha：
+The following are Android ARGB values, first converted to normalized RGB and alpha:
 
-| 主题/壁纸      | 第一步          | 第二步                 |
-| -------------- | --------------- | ---------------------- |
-| 浅色普通壁纸   | MIX `#3D2E3033` | DODGE_BG `#FF37393E`   |
-| 浅色亮壁纸     | MIX `#1A000000` | 透明第二步，无颜色作用 |
-| 深色，两种壁纸 | MIX `#33999999` | OVERLAY `#A3737373`    |
+| Theme/wallpaper | First step | Second step |
+| --- | --- | --- |
+| Light ordinary wallpaper | MIX `#3D2E3033` | DODGE_BG `#FF37393E` |
+| Light bright wallpaper | MIX `#1A000000` | Transparent second step, with no color effect |
+| Dark, both wallpaper types | MIX `#33999999` | OVERLAY `#A3737373` |
 
-维持 `applyFolderMaterialColors` 的原生公式职责。如果选择严格的 Launcher 基准，从正常纹理生成链移除 `applyFolderMaterialVeil` 的附加灰色作用，并将两个主题的整面纵向渐变关闭。只删除已经没有用途的函数/变量，不连带重构几何或同步逻辑。
+Maintain `applyFolderMaterialColors`' native formula responsibility. If a strict Launcher baseline is selected, remove `applyFolderMaterialVeil`'s additional gray effect from the normal texture generation chain and disable full-surface vertical gradients for both themes. Delete only functions/variables that no longer have a use; do not incidentally refactor geometry or synchronization logic.
 
-灰色附加层移除后，要同步更新依赖它的浅色测试期望。例如无蒙版的均匀 `#096692`，原生普通浅色输出是 `#1773A3`，亮壁纸分支为 `#085C83`；不能继续拿当前附加雾色后的 `#3B87AE` 作为严格原生基准。
+After removing the gray additional layer, update light test expectations that depended on it. For example, a uniform `#096692` with no mask has a native ordinary light output of `#1773A3` and a bright-wallpaper branch of `#085C83`; `#3B87AE` after the current additional mist color must no longer be used as the strict native baseline.
 
-深色基准数值仍为 `#096692 → #23698D`。实现验收不能一方面要求此原生数值，另一方面又要求所有背景都比原图明显更黑。
+The dark baseline value remains `#096692 → #23698D`. Implementation acceptance must not simultaneously require this native value and require all backgrounds to be visibly darker than the original image.
 
-### 4.2 底图与回退不重复叠色
+### 4.2 Base Image and Fallback Do Not Double-Stack Colors
 
-沿用桌面 cover 取景、现有用户背景蒙版、边缘扩展和高斯模糊，再执行一次颜色变换。用户蒙版是否参与是 DesktopGo 的取样契约，应与实际显示背景一致并在文档中说明；不要为了追求更黑悄悄额外增加材质专用蒙版。
+Retain desktop cover framing, the existing user background mask, edge extension, and Gaussian blur, then perform one color transform. Whether the user mask participates is DesktopGo's sampling contract; it must match the actually displayed background and be documented; do not quietly add an extra material-specific mask to pursue a darker appearance.
 
-正常结果为已完成混色的不透明纹理，普通背景只提供尚未解码、渲染失败或无壁纸时的替代显示。回退夜间 `#4C000000` 不得在成功纹理上方再次绘制。错误恢复成功后必须替换旧回退，避免同一表面同时保留两套颜色处理。
+The normal result is an already-blended opaque texture; ordinary background provides only alternative display for not-yet-decoded, render-failed, or no-wallpaper cases. The night fallback `#4C000000` must not be drawn again above a successful texture. After successful error recovery, the old fallback must be replaced, so one surface does not retain both color-processing sets.
 
-保留当前 WebView2 不依赖 `backdrop-filter` 的共享 Canvas 方案。原生参数800、450的单位未知，不将它们直接作为 CSS blur 值；调整32 CSS px需要独立说明适配理由。
+Retain the current WebView2 approach of a shared Canvas not depending on `backdrop-filter`. The native parameter units for 800 and 450 are unknown, and they must not be used directly as CSS blur values; changing 32 CSS px requires an independent adaptation rationale.
 
-### 4.3 壁纸分类的已知边界
+### 4.3 Known Boundaries of Wallpaper Classification
 
-原生 Java 分支亮度阈值为196；目前项目使用32×32采样和 alpha 加权亮度。保留195/196边界测试，但说明 JNI 的实际亮度度量未解析，不把这个近似宣称为所有壁纸分类完全一致。
+The native Java branch brightness threshold is 196; the project currently uses 32×32 sampling and alpha-weighted brightness. Retain the 195/196 boundary tests, but state that JNI's actual brightness measure was not resolved; do not claim this approximation is identical for all wallpaper classification.
 
-均匀纯色经过高斯模糊不会凭空出现纹理。不要以“看不见模糊”为由无限增加半径或再加灰色。对纯色背景的表面分离度是配方目标，需要与原生基准明确区分。
+A uniform solid color through Gaussian blur does not spontaneously produce texture. Do not increase the radius indefinitely or add gray merely because "blur is invisible." Surface separation on solid-color backgrounds is a recipe target and must be explicitly distinguished from the native baseline.
 
-## 5. 若选择通知式材质，如何实现
+## 5. If Notification-Style Material Is Selected, How to Implement It
 
-### 5.1 使用完整配方，不拼接两个表面的部分规则
+### 5.1 Use the Complete Recipe; Do Not Splice Parts of Two Surfaces
 
-普通通知在 `blurAmount=1` 时所选参数按以下顺序运行；top/bottom 只表示混色层：
+At `blurAmount=1`, ordinary notifications run the selected parameters in the following order; top/bottom denote only blending layers:
 
-| 顺序       | 浅色                   | 深色                   |
-| ---------- | ---------------------- | ---------------------- |
-| 面板第一步 | LUMINOSITY `#99333333` | LUMINOSITY `#A6404040` |
-| 面板第二步 | OVERLAY `#80999999`    | OVERLAY `#80999999`    |
-| 卡片第一步 | LUMINOSITY `#B3CCCCCC` | LUMINOSITY `#CC262626` |
-| 卡片第二步 | DODGE `#73BFBFBF`      | OVERLAY `#66383838`    |
+| Order | Light | Dark |
+| --- | --- | --- |
+| Panel first step | LUMINOSITY `#99333333` | LUMINOSITY `#A6404040` |
+| Panel second step | OVERLAY `#80999999` | OVERLAY `#80999999` |
+| Card first step | LUMINOSITY `#B3CCCCCC` | LUMINOSITY `#CC262626` |
+| Card second step | DODGE `#73BFBFBF` | OVERLAY `#66383838` |
 
-这是替代颜色策略，不能接在 Launcher 两步之后形成六步，也不再附加 `#CC333333` mask。普通通知、悬浮通知、低高斯和堆叠层的配方不同；本项目没有这些状态时，不必实现整个 Android 状态系统。
+This is an alternative color strategy; it must not be appended after Launcher's two steps to form six steps, nor should `#CC333333` mask be added again. Ordinary, floating, low-Gaussian, and stacked-layer notification recipes differ; this project need not implement the entire Android state system when it has no such states.
 
-如果最终仅将深色替换为通知式、浅色继续使用 Launcher，必须明确记录为 DesktopGo 混合设计，并测试主题切换；不能把这种组合描述为某个原生控件的完整日夜配方。
+If only dark is finally replaced with notification-style while light continues using Launcher, this must be explicitly recorded as a DesktopGo mixed design and tested for theme switching; it must not be described as a complete day/night recipe of a native control.
 
-### 5.2 混色算法契约
+### 5.2 Blending Algorithm Contract
 
-输入为已经模糊的不透明 RGB，计算时使用浮点数，完成所选步骤后再统一量化到8位。色值解析集中处理 Android ARGB，避免把 alpha 读成红通道。
+Input is already blurred opaque RGB; compute in floating point, and quantize uniformly to 8-bit only after the selected steps. Color parsing centrally handles Android ARGB, avoiding reading alpha as the red channel.
 
-对原色 `d`、参数色 `s`、参数 alpha `a`：
+For original color `d`, parameter color `s`, and parameter alpha `a`:
 
 ```text
 MIX(d, s, a) = d × (1-a) + s × a
@@ -102,67 +102,67 @@ MIX(d, s, a) = d × (1-a) + s × a
 OVERLAY(s, d) = d < 0.5
   ? 2 × s × d
   : 1 - 2 × (1-s) × (1-d)
-结果 = MIX(d, OVERLAY(s,d), a)
+Result = MIX(d, OVERLAY(s,d), a)
 
 DODGE_BG(s, d) = d / (1-s+1e-8)
-结果 = MIX(d, DODGE_BG(s,d), a)
+Result = MIX(d, DODGE_BG(s,d), a)
 ```
 
-DODGE_BG 不在 alpha 插值前提前裁剪；不得直接以 Canvas `color-dodge` 替代。SystemUI 的 DODGE（shader编号4）是另一个带 alpha 的 `colorDodgeBlend`，浅色通知最后一步必须根据归档 shader 处理调用参数与 alpha，不能替换成上述 DODGE_BG（编号3）。两者的完整源字符串已收录在 [系统证据摘录](evidence/systemui.md)，可按 `BLUR_DRAWABLE_SHADER_STRING_ALGORITHM_DODGE` 查找。
+DODGE_BG must not be clamped early before alpha interpolation; Canvas `color-dodge` must not be used directly as a substitute. SystemUI's DODGE (shader number 4) is another alpha-bearing `colorDodgeBlend`; the final light-notification step must handle its call parameters and alpha according to the archived shader, and must not be replaced with the above DODGE_BG (number 3). The complete source strings for both are collected in [System Evidence Excerpt](evidence/systemui.md), searchable by `BLUR_DRAWABLE_SHADER_STRING_ALGORITHM_DODGE`.
 
-LUMINOSITY 对整个 RGB 向量计算：
+LUMINOSITY computes over the entire RGB vector:
 
 ```text
 L(v) = 0.3R + 0.59G + 0.11B
 target = L(s)
 c = d + target - L(d)
 
-若 min(c) < 0：
+If min(c) < 0:
   c = target + (c-target) × target / (target-min(c))
-否则若 max(c) > 1：
+Else if max(c) > 1:
   c = target + (c-target) × (1-target) / (max(c)-target)
 
-结果 = d × (1-a) + c × a
+Result = d × (1-a) + c × a
 ```
 
-必须保留原生 if / else-if 的越界处理语义，处理黑/白等退化输入并确保有限输出。不要用独立 HSL 调整、降低 saturation 或普通灰色覆盖来近似这一公式。
+The native if / else-if out-of-range handling semantics must be retained, handling degenerate black/white inputs and ensuring finite output. Do not approximate this formula with independent HSL adjustments, reducing saturation, or ordinary gray coverage.
 
-**LUMINOSITY 不能使用当前每个通道独立的256项查找表。**亮度和越界修正依赖同一像素的三个通道；应在共享纹理生成时逐像素处理，单次 `getImageData` / `putImageData`。Launcher 的可分离两步仍可保留通道 LUT。不要每帧、每个文件夹或每次滚动重新做颜色变换。
+**LUMINOSITY must not use the current per-channel independent 256-entry lookup table.** Luminance and out-of-range correction depend on all three channels of the same pixel; process per pixel during shared texture generation, in a single `getImageData` / `putImageData`. Launcher's separable two steps can retain channel LUTs. Do not redo color transforms every frame, for every folder, or on every scroll.
 
-SystemUI 的实际 shader 允许旧 bg/fg 参数在四步数组之前追加步骤。此候选只实现明确选择的四步，不声称覆盖所有设备后端。对应公式参考值：中灰 `#808080 → #262626`、白 `#FFFFFF → #2E2E2E`、蓝 `#096692 → #012F44`，仅在总报告声明的输入假设下成立。
+SystemUI's actual shader allows legacy bg/fg parameters to be appended before the four-step array. This candidate implements only the explicitly selected four steps and does not claim to cover all device backends. Corresponding formula reference values: mid-gray `#808080 → #262626`, white `#FFFFFF → #2E2E2E`, blue `#096692 → #012F44`, valid only under the input assumptions declared in the summary report.
 
-## 6. 同步、性能与辅助显示
+## 6. Synchronization, Performance, and Accessibility Display
 
-1. 复用一个共享纹理，并保持 `.folder-icon-surface, .launchpad-material-surface` 的统一同步。
-2. 缓存需要随壁纸、视口、主题、背景蒙版和模糊参数变化失效；若增加可切换策略，策略也必须参与缓存键，不能依赖用户手动切换材质刷新。
-3. 拖动和滚动只更新纹理坐标；移动/动画结束后停止持续刷新。窗口尺寸变化再重建纹理。
-4. 右键前景副本和门户节点必须刷新共享背景，清除复制的旧局部纹理及 `important` 覆盖，避免副本颜色停在旧主题。
-5. 关闭纵向渐变时同步检查背景层数及 size/position 列表；可保留透明 `none` 层以维持现有同步契约，确认无用途后再一起简化，不能只改 CSS 而错移壁纸层。
-6. 保留减少透明度与强制颜色模式：前者提供稳定实色，后者使用系统色和必要边界，并恢复搜索文字的可读前景色。
-7. 无壁纸、解码超时、Canvas 不可用、读取失败、快速切换与取消时，都应释放旧观察器/资源并允许恢复。
+1. Reuse one shared texture and retain unified synchronization for `.folder-icon-surface, .launchpad-material-surface`.
+2. The cache must invalidate on wallpaper, viewport, theme, background mask, and blur-parameter changes; if a switchable strategy is added, the strategy must also participate in the cache key, rather than relying on a manual material switch to refresh.
+3. Dragging and scrolling update texture coordinates only; stop continuous refreshing after movement/animation ends. Rebuild the texture only on window-size changes.
+4. Right-click foreground copies and portal nodes must refresh the shared background, clearing copied old local textures and `important` overrides, so copy colors do not remain on the old theme.
+5. When disabling vertical gradients, synchronize checks of background layer counts and size/position lists; a transparent `none` layer may be retained to preserve the existing synchronization contract, and simplified only after confirming it is unused; do not change only CSS and shift the wallpaper layer.
+6. Retain reduce-transparency and forced-colors modes: the former provides a stable solid color, the latter uses system colors and necessary boundaries, restoring readable search foreground color.
+7. On no wallpaper, decode timeout, unavailable Canvas, read failure, rapid switching, and cancellation, old observers/resources must be released and recovery allowed.
 
-## 7. 实施顺序与验证
+## 7. Implementation Order and Verification
 
-以下是实际实施材质的检查顺序；Launcher 基准现已按此流程接入，后续候选策略也应遵循同样的验证要求。
+The following is the check order for actually implementing materials; the Launcher baseline has now been integrated following this process, and subsequent candidate strategies should follow the same verification requirements.
 
-| 阶段          | 工作                                                       | 完成条件                                              |
-| ------------- | ---------------------------------------------------------- | ----------------------------------------------------- |
-| 1：固定目标   | 明确采用 Launcher 基准或通知式策略，记录取样与颜色空间假设 | 测试期望与目标配方一致，不以含糊的“更像”替代参数契约  |
-| 2：纯颜色层   | 更新配方、必要的向量算法和附加层处理                       | 原生向量、黑白边界、彩色输入、alpha和无效输入处理通过 |
-| 3：共享纹理   | 接入唯一颜色入口，更新缓存与回退                           | 三种表面共享同一纹理；切换、取消、失败恢复正确        |
-| 4：表面规则   | 去掉不需要的明暗层，保持焦点、筛选和几何                   | DOM/样式状态不引入额外填色、边框或焦点间隙            |
-| 5：检查与记录 | 跑相关测试、lint、构建和规模检查，更新实现记录             | 报告实际结果及遗留问题，不将历史结果当作本轮通过      |
+| Phase | Work | Completion condition |
+| --- | --- | --- |
+| 1: Fix target | Clarify adoption of Launcher baseline or notification-style strategy, recording sampling and color-space assumptions | Test expectations match the target recipe, replacing vague "more similar" with parameter contracts |
+| 2: Pure color layer | Update recipe, necessary vector algorithms, and additional-layer handling | Native vectors, black/white boundaries, colored input, alpha, and invalid-input handling pass |
+| 3: Shared texture | Integrate the single color entry point and update cache and fallback | Three surfaces share one texture; switching, cancellation, and failure recovery are correct |
+| 4: Surface rules | Remove unnecessary light/dark layers, retaining focus, filters, and geometry | DOM/style state introduces no extra fill, border, or focus gap |
+| 5: Check and record | Run relevant tests, lint, build, and scale checks, updating the implementation record | Report actual results and remaining issues; do not treat historical results as this round's passes |
 
-优先更新现有测试：
+Prioritize updating existing tests:
 
-- [folderMaterialColor.test.js](../../../src/lib/folderMaterialColor.test.js)：分支配方、精确向量、灰度连续性、深色不重复叠灰；通知方案补充跨通道彩色输入与越界修正测试。
-- [folderMaterialRendering.test.js](../../../src/lib/folderMaterialRendering.test.js)：绘制顺序、共享纹理、主题失效、坐标、门户、失败恢复、CSS 几何与辅助显示。
-- [folderMaterial.test.js](../../../src/lib/folderMaterial.test.js)：配置与壁纸明暗边界；不修改持久化语义时保持兼容断言。
-- [LaunchpadSearchBar.test.js](../../../src/components/launchpad/LaunchpadSearchBar.test.js)：单一材质容器、输入焦点、筛选按钮与键盘回调。
+- [folderMaterialColor.test.js](../../../src/lib/folderMaterialColor.test.js): branch recipes, exact vectors, gray continuity, dark no double gray stacking; for the notification plan, add cross-channel colored input and out-of-range correction tests.
+- [folderMaterialRendering.test.js](../../../src/lib/folderMaterialRendering.test.js): drawing order, shared texture, theme invalidation, coordinates, portals, failure recovery, CSS geometry, and accessibility display.
+- [folderMaterial.test.js](../../../src/lib/folderMaterial.test.js): configuration and wallpaper light/dark boundaries; keep compatibility assertions when persistence semantics are not modified.
+- [LaunchpadSearchBar.test.js](../../../src/components/launchpad/LaunchpadSearchBar.test.js): single material container, input focus, filter button, and keyboard callbacks.
 
-颜色测试使用独立的公式参考向量和有意义的性质断言，不能仅复制实现算法并称其通过验证。截图、截图快照、像素比较和图像回归不用于测试或验收。
+Color tests use independent formula reference vectors and meaningful property assertions; they must not merely copy the implementation algorithm and call that validation. Screenshots, screenshot snapshots, pixel comparison, and image regression are not used for testing or acceptance.
 
-建议检查命令（相对于项目根目录）：
+Suggested check commands (relative to the project root):
 
 ```powershell
 node --experimental-strip-types --import ./scripts/register-ts-test-loader.mjs --test src/lib/folderMaterialColor.test.js src/lib/folderMaterialRendering.test.js src/lib/folderMaterial.test.js src/lib/settingsStore.folderMaterial.test.js src/components/launchpad/LaunchpadSearchBar.test.js
@@ -174,14 +174,14 @@ node .codex/skills/maintain-modular-code/scripts/check-changed-files.mjs
 git diff --check
 ```
 
-若实际增加或修改其他文件，将其加入定向 lint 和 Prettier 检查。没有 Rust/IPC 改动时无需重复整套 Rust 检查。此前全项目 lint 有无关文件的16个错误、3个警告，这是历史记录；后续运行时以当次输出为准，不扩大本次材质修改范围去修复无关问题。
+If other files are actually added or modified, add them to targeted lint and Prettier checks. No Rust/IPC changes require repeating the whole Rust check suite. The previous whole-project lint had 16 errors and 3 warnings in unrelated files; this is a historical record, subsequent runs take the current output as authoritative, and the material modification scope must not be expanded to fix unrelated issues.
 
-应用由用户启动和停止，实施者不自行启动 DesktopGo、Vite、Tauri 或浏览器。得到明确运行检查请求后，可通过 DOM、计算样式、配置、绘制命令和日志确认状态；不把这些检查直接等同真机视觉一致。
+The application is started and stopped by the user; implementers do not start DesktopGo, Vite, Tauri, or browsers on their own. After an explicit runtime-check request, state can be confirmed through DOM, computed styles, configuration, drawing commands, and logs; these checks are not directly equated with real-device visual consistency.
 
-## 8. 验收边界与不应采用的捷径
+## 8. Acceptance Boundaries and Shortcuts Not to Use
 
-完成后的说明必须同时回答：采用哪种表面配方、有哪些平台适配、哪些检查实际通过、哪些真机差异仍未知。
+The completion description must simultaneously answer: which surface recipe was adopted, what platform adaptations exist, which checks actually passed, and which real-device differences remain unknown.
 
-不应采用的做法包括：在深色公式后任意加20%/25%黑色并称其为原生参数；把回退色叠到完整纹理上；对搜索框单独增白或增黑；把 top/bottom 翻译成上下渐变；把应用图标暗色底图当成文件夹；以高斯模糊半径解决纯色背景没有纹理的问题；把静态公式相同写成屏幕观感已经一致。
+Shortcuts not to use include: adding an arbitrary 20%/25% black after the dark formula and calling it a native parameter; stacking fallback color on top of a complete texture; whitening or blackening only the search box; translating top/bottom into upper/lower gradients; treating app icon dark base images as folders; solving textureless solid-color backgrounds by Gaussian blur radius; or writing identical static formulas as if screen appearance were already consistent.
 
-后续若需要定位特定手机“更黑”的原因，优先取得该设备的主题/图标设置、材质与描边开关、能力分支、壁纸及取样状态等直接证据。现有未知项不会因文档归档或数值测试通过而自动消失。
+If locating a specific phone's "darker" cause is needed later, prioritize obtaining direct evidence such as that device's theme/icon settings, material and stroke switches, capability branches, wallpaper, and sampling state. Existing unknowns do not disappear automatically because of document archival or passing numerical tests.

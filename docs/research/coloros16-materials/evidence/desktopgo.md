@@ -1,14 +1,14 @@
-# DesktopGo 归档时实现证据摘录
+# DesktopGo Implementation Evidence Excerpt at Archival
 
-归档日期：2026-11-11。保留原始行号及引用附近上下文；不是完整反编译副本，不代表运行观察。全文 SHA-256、摘录范围及来源见 [sources.json](sources.json)。较长 shader 字符串保留原始 Java 转义。
+Archived: 2026-11-11. Preserves original line numbers and context near the references; this is not a complete decompiled copy and does not represent runtime observation. Full-file SHA-256 values, excerpt ranges, and sources are in [sources.json](sources.json). Longer shader strings retain their original Java escaping.
 
 ## source-060
 
-原文件：`D:/Project/SelfProject/DesktopGo/src/lib/folderMaterialColor.ts`  
-全文 SHA-256：`9794617cabd250a513a3bb91df6c34a7698172db0065e72a19ef20ba688096ac`  
-原始引用行：14, 50
+Source file: `D:/Project/SelfProject/DesktopGo/src/lib/folderMaterialColor.ts`  
+Full-file SHA-256: `9794617cabd250a513a3bb91df6c34a7698172db0065e72a19ef20ba688096ac`  
+Original referenced lines: 14, 50
 
-原文件第 8–42 行：
+Source file lines 8–42:
 
 ```text
     8 |  * Port of BlurDrawableShader.mappingBgBlendParams + doBlend (modes 3/4).
@@ -48,7 +48,7 @@
    42 |
 ```
 
-原文件第 44–63 行：
+Source file lines 44–63:
 
 ```text
    44 |  * DesktopGo light-theme soft-mist finish, applied after the native color transform.
@@ -75,11 +75,11 @@
 
 ## source-061
 
-原文件：`D:/Project/SelfProject/DesktopGo/src/lib/folderMaterialTexture.ts`  
-全文 SHA-256：`5a9434406124efe872dc5c3a3e21ed713023e4b1552442e5903e5e20598edf23`  
-原始引用行：15
+Source file: `D:/Project/SelfProject/DesktopGo/src/lib/folderMaterialTexture.ts`  
+Full-file SHA-256: `5a9434406124efe872dc5c3a3e21ed713023e4b1552442e5903e5e20598edf23`  
+Original referenced lines: 15
 
-原文件第 9–43 行：
+Source file lines 9–43:
 
 ```text
     9 |   overlay: number
@@ -121,11 +121,11 @@
 
 ## source-062
 
-原文件：`D:/Project/SelfProject/DesktopGo/src/styles/folder-material.css`  
-全文 SHA-256：`16261940161a5e53e35b878fbf20d586c40503d277927c21c6cc5984f9191a4d`  
-原始引用行：1
+Source file: `D:/Project/SelfProject/DesktopGo/src/styles/folder-material.css`  
+Full-file SHA-256: `16261940161a5e53e35b878fbf20d586c40503d277927c21c6cc5984f9191a4d`  
+Original referenced line: 1
 
-原文件第 1–29 行：
+Source file lines 1–29:
 
 ```text
     1 | /* ColorOS 16 material blur + mix/blend, without an always-on decorative outline.

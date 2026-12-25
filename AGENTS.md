@@ -1,9 +1,9 @@
-# DesktopGo Git 工作约定
+# DesktopGo Git workflow conventions
 
-遵循 [CONTRIBUTING.md](CONTRIBUTING.md) 的单主干流程。`master` 是唯一长期主干，正式版本用 Git 标签标记。
+Follow the single-trunk process in [CONTRIBUTING.md](CONTRIBUTING.md). `master` is the only long-lived trunk; released versions are marked with Git tags.
 
-- 动手前检查 `git status -sb`、当前分支和 `git worktree list`。同一任务的后续修改继续在原任务分支进行。
-- 新功能、复杂修复、重构或性能优化默认从最新 `master` 创建短期分支，使用 `feat/`、`fix/`、`refactor/`、`perf/` 等前缀，后接小写短横线名称。小型文案和独立小修复可直接在主干处理。
-- 并行任务优先用独立 worktree；保留其他任务的改动，不自动暂存、重置或清理用户的工作区。
-- 提交前检查差异，按项目提交规范分组。只要求提交时仅在当前分支本地提交；未经明确授权不推送、不合并、不删除分支。
-- 用户要求合并和清理时，先完成验证，再合入 `master`。普通合并优先快进；压缩合并后核对 PR 和改动。确认全部工作已保留后才清理对应的临时分支和 worktree。
+- Before starting, check `git status -sb`, the current branch, and `git worktree list`. Continue follow-up changes for the same task on the original task branch.
+- New features, complex fixes, refactors, and performance work by default create a short-lived branch from the latest `master`, using prefixes such as `feat/`, `fix/`, `refactor/`, or `perf/`, followed by a lowercase hyphenated name. Small copy edits and independent small fixes may be handled directly on the trunk.
+- Parallel tasks should prefer separate worktrees; preserve other tasks' changes and never automatically stage, reset, or clean up the user's worktree.
+- Before committing, review the diff and group it according to the project commit standard. When only asked to commit, commit locally on the current branch only; do not push, merge, or delete branches without explicit authorization.
+- When the user asks for merging and cleanup, verify first, then merge into `master`. Prefer fast-forward for ordinary merges; after a squash merge, verify the PR and changes. Clean up the corresponding temporary branch and worktree only after confirming all work is preserved.
