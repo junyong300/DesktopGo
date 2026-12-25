@@ -65,7 +65,7 @@ function setup(t) {
     })
   }
   render()
-  syncDocumentLanguage('zh')
+  syncDocumentLanguage(saved.language)
   mockIPC((cmd, args) => {
     calls.push(cmd)
     switch (cmd) {
@@ -279,7 +279,7 @@ test('live DOM, hook, language, focus and native drag policy are independently r
   const target = {
     drawerModeEnabled: false,
     showHiddenIconsEntry: true,
-    language: 'en',
+    language: 'zh',
     launchpadOpenFocusTarget: 'search',
     hideOnIconDragOut: true,
     autoExtractThemeColor: true,

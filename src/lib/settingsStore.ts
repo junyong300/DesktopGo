@@ -200,7 +200,7 @@ const DEFAULT_SETTINGS: SettingValueMap = {
   selectedForegroundTone: DEFAULT_FOREGROUND_TONE,
   autoExtractThemeColor: true,
   windowStyle: 'default',
-  language: 'zh',
+  language: 'en',
   dockEnabled: true,
   drawerModeEnabled: true,
   windowPersistent: true,

@@ -14,7 +14,7 @@ import {
 } from './language'
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<AppLanguage>('zh')
+  const [language, setLanguageState] = useState<AppLanguage>('en')
   const [ready, setReady] = useState(false)
 
   const applyLanguageState = useCallback((nextLanguage: AppLanguage) => {

@@ -310,7 +310,7 @@ fn initialize_app_language(app: &tauri::AppHandle) -> &'static str {
         }
         return language;
     }
-    "zh"
+    "en"
 }
 
 fn main_window_is_visible(app: &tauri::AppHandle) -> bool {

@@ -6,6 +6,9 @@ export interface LanguageChangedPayload {
   language: AppLanguage
 }
 
+// Module-level fallback before I18nProvider applies the saved/default
+// setting. The user-facing default is 'en' (settingsStore,
+// I18nProvider, tray); this value only covers pre-provider code.
 let currentLanguage: AppLanguage = 'zh'
 
 export function setActiveLanguage(language: AppLanguage) {

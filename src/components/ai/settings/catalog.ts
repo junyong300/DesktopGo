@@ -45,7 +45,7 @@ export const settingDefaults: PublicSettings = {
   windowStyle: 'default',
   windowPersistent: true,
   desktopTileEnabled: false,
-  language: 'zh',
+  language: 'en',
   launchpadOpenFocusTarget: DEFAULT_LAUNCHPAD_OPEN_FOCUS_TARGET,
   iconManagerViewMode: 'list',
   iconContextMenuMode: 'custom',
