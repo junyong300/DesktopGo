@@ -617,7 +617,8 @@ export function findSettingsSearchResults(
   return matches
     .sort(
       (left, right) =>
-        right.score - left.score || left.setting.label.localeCompare(right.setting.label)
+        right.score - left.score ||
+        left.setting.label.localeCompare(right.setting.label, language === 'zh' ? 'zh-CN' : 'en-US')
     )
     .slice(0, Math.max(0, limit))
     .map(({ score: _score, ...result }) => result)
