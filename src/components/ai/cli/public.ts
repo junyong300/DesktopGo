@@ -5,9 +5,9 @@ import { ensure } from '../plans/journal'
 
 export function safeLabel(value: string) {
   // Rejecting C0 control characters is the point of this guard.
-  // eslint-disable-next-line no-control-regex
   return typeof value === 'string' &&
     publicValue(value, []) &&
+    // eslint-disable-next-line no-control-regex
     !/[\\/?#\u0000-\u001f]|(?:token|key|password)=/iu.test(value)
     ? value.slice(0, 100)
     : '…'
