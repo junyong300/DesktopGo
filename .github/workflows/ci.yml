@@ -63,3 +63,37 @@ jobs:
             $qualityParameters.BaseRef = $baseRef
           }
           & .\scripts\check-rust.ps1 @qualityParameters
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6
+
+      - name: setup pnpm
+        uses: pnpm/action-setup@v5
+        with:
+          version: 10
+
+      - name: setup node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: lint
+        run: pnpm lint
+
+      - name: check formatting
+        run: pnpm format:check
+
+      - name: test
+        run: pnpm test
+
+      - name: build
+        run: pnpm build

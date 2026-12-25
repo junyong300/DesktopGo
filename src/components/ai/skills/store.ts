@@ -56,7 +56,7 @@ type Lock = <T>(action: () => T) => Promise<T>
 export function createSkillStore(
   storage: StoragePort = localStorage,
   lock: Lock = action => navigator.locks.request(key, action),
-  writable:()=>boolean=()=>true
+  writable: () => boolean = () => true
 ) {
   function list(): Result<Skill[]> {
     try {
@@ -110,7 +110,7 @@ export function createSkillStore(
         if (!input) rows.value.splice(index, 1)
         else if (previous) rows.value[index] = item
         else rows.value.unshift(item)
-        if(!writable())return refuse('denied')
+        if (!writable()) return refuse('denied')
         storage.setItem(key, JSON.stringify(rows.value))
         return success(item)
       })

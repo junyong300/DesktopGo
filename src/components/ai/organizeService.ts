@@ -335,13 +335,27 @@ async function commitVisiblePreview(state: State, id: string) {
 
 export async function organize({ action, input }: LayoutRequest, environment: Environment) {
   if (!input || typeof input !== 'object') throw new Error('Expected a JSON object')
-  if (action === 'result' || action === 'revoke') return cliPlan(action, input.planId ?? '',environment.lease?.callerId)
+  if (action === 'result' || action === 'revoke')
+    return cliPlan(action, input.planId ?? '', environment.lease?.callerId)
   const state = await readState(environment)
   const { snapshot, layout } = state
-  const publicIcons = snapshot.icons.filter((icon,index) => visible(state.icons[index]) && safeLabel(icon.key)===icon.key).map(({key,name,item_type})=>({key,name:safeLabel(name),item_type:safeLabel(item_type)}))
+  const publicIcons = snapshot.icons
+    .filter((icon, index) => visible(state.icons[index]) && safeLabel(icon.key) === icon.key)
+    .map(({ key, name, item_type }) => ({
+      key,
+      name: safeLabel(name),
+      item_type: safeLabel(item_type),
+    }))
   if (action === 'list') {
-    const page = listIcons({...snapshot,icons:publicIcons.map(i=>({...i,target_leaf:''}))}, input.cursor, input.limit)
-    return {...page,icons:page.icons.map(({key,name,item_type})=>({key,name,item_type}))}
+    const page = listIcons(
+      { ...snapshot, icons: publicIcons.map(i => ({ ...i, target_leaf: '' })) },
+      input.cursor,
+      input.limit
+    )
+    return {
+      ...page,
+      icons: page.icons.map(({ key, name, item_type }) => ({ key, name, item_type })),
+    }
   }
   if (action === 'snapshot') {
     const live = input.previewId ? environment.currentPreview(input.previewId) : null
@@ -372,11 +386,35 @@ export async function organize({ action, input }: LayoutRequest, environment: En
     }
   }
   if (action === 'get') {
-    const allowed = new Set(publicIcons.map(i=>i.key))
-    const folders = state.items.filter(item => item.kind === 'folder').filter(item=>safeLabel(item.id)===item.id && item.children.every(c=>allowed.has(c.key))).map(item=>({id:item.id,name:safeLabel(item.name),size:item.size,keys:item.children.map(c=>c.key)}))
-    folders.forEach(f=>allowed.add(`folder:${f.id}`))
-    const project = (id:string|null)=>id && allowed.has(id) ? id : null
-    return { version: snapshot.version, scope: snapshot.scope, icons: publicIcons, folders, dock: snapshot.dock.map(project), slots: layout?.slots?.map(project), grids: layout?.scrollGroups?.filter(g => safeLabel(g.id) === g.id).map(g => ({ id: g.id, name: safeLabel(g.name), itemIds: g.itemIds.filter(id => allowed.has(id)) })) }
+    const allowed = new Set(publicIcons.map(i => i.key))
+    const folders = state.items
+      .filter(item => item.kind === 'folder')
+      .filter(
+        item => safeLabel(item.id) === item.id && item.children.every(c => allowed.has(c.key))
+      )
+      .map(item => ({
+        id: item.id,
+        name: safeLabel(item.name),
+        size: item.size,
+        keys: item.children.map(c => c.key),
+      }))
+    folders.forEach(f => allowed.add(`folder:${f.id}`))
+    const project = (id: string | null) => (id && allowed.has(id) ? id : null)
+    return {
+      version: snapshot.version,
+      scope: snapshot.scope,
+      icons: publicIcons,
+      folders,
+      dock: snapshot.dock.map(project),
+      slots: layout?.slots?.map(project),
+      grids: layout?.scrollGroups
+        ?.filter(g => safeLabel(g.id) === g.id)
+        .map(g => ({
+          id: g.id,
+          name: safeLabel(g.name),
+          itemIds: g.itemIds.filter(id => allowed.has(id)),
+        })),
+    }
   }
   if (action === 'apply' || action === 'restore') {
     const id = input.planId ?? ''
@@ -385,7 +423,8 @@ export async function organize({ action, input }: LayoutRequest, environment: En
       'cli',
       action === 'restore',
       async () => (await readState(environment)).snapshot,
-      undefined, environment.lease
+      undefined,
+      environment.lease
     )
     environment.refresh()
     return { ok: true, action, planId: id }
@@ -444,7 +483,16 @@ export async function organize({ action, input }: LayoutRequest, environment: En
   )
   const planId =
     action === 'preview'
-      ? (await adoptLayout(snapshot, layout, buildPreview(state, groups, []).layout, 'cli',undefined,environment.lease))?.planId
+      ? (
+          await adoptLayout(
+            snapshot,
+            layout,
+            buildPreview(state, groups, []).layout,
+            'cli',
+            undefined,
+            environment.lease
+          )
+        )?.planId
       : undefined
   const names = new Map(publicIcons.map(icon => [icon.key, icon.name]))
   return {

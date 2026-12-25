@@ -186,9 +186,7 @@ export function usePagedKeyboardDragWorkflow({
     const activeId = String(event.active.id)
     const overId = event.over ? String(event.over.id) : activeId
     const point =
-      resolveKeyboardPoint(overId) ??
-      resolveKeyboardPoint(activeId) ??
-      keyboardPointRef.current
+      resolveKeyboardPoint(overId) ?? resolveKeyboardPoint(activeId) ?? keyboardPointRef.current
     if (point) scheduleDragMove(KEYBOARD_POINTER_ID, point.x, point.y)
   }
 
@@ -197,9 +195,7 @@ export function usePagedKeyboardDragWorkflow({
       const activeId = String(event.active.id)
       const overId = event.over ? String(event.over.id) : activeId
       const point =
-        resolveKeyboardPoint(overId) ??
-        resolveKeyboardPoint(activeId) ??
-        keyboardPointRef.current
+        resolveKeyboardPoint(overId) ?? resolveKeyboardPoint(activeId) ?? keyboardPointRef.current
       if (point) flushDragMove(KEYBOARD_POINTER_ID, point.x, point.y)
       finishActiveDrag(KEYBOARD_POINTER_ID)
     }

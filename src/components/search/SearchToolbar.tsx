@@ -153,7 +153,9 @@ export function SearchToolbar({
             })
           }
         >
-          {sortMenuOpen && <div className="search-control-indicator absolute inset-0 rounded-[inherit]" />}
+          {sortMenuOpen && (
+            <div className="search-control-indicator absolute inset-0 rounded-[inherit]" />
+          )}
 
           <span className="relative z-10 flex items-center gap-1.5">
             <ArrowUpDown className="h-3.5 w-3.5 shrink-0" />
@@ -294,7 +296,9 @@ export function SearchToolbar({
         }`}
         onClick={onPreviewToggle}
       >
-        {previewVisible && <div className="search-control-indicator absolute inset-0 rounded-[inherit]" />}
+        {previewVisible && (
+          <div className="search-control-indicator absolute inset-0 rounded-[inherit]" />
+        )}
         <span className="relative z-10 flex items-center justify-center">
           {previewVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </span>

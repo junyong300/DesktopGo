@@ -266,7 +266,23 @@ export function createConversation() {
     })
   }
   async function connect(ws: Workspace, scope: number) {
-    const connection = await connectLaunchpadPreview(previewHost(ws,{image:desktop?.image,snapshot(){ensure(settings);return settings}},()=>epoch===scope,()=>state,()=>client,update,error))
+    const connection = await connectLaunchpadPreview(
+      previewHost(
+        ws,
+        {
+          image: desktop?.image,
+          snapshot() {
+            ensure(settings)
+            return settings
+          },
+        },
+        () => epoch === scope,
+        () => state,
+        () => client,
+        update,
+        error
+      )
+    )
     if (epoch !== scope) {
       await connection.dispose()
       throw new PlanError('cancelled')
@@ -316,7 +332,10 @@ export function createConversation() {
               ...gridKeys,
             ]),
           ]
-    const backupRequired=!!selection.backup||wantsBackup(instruction)||!!(restore&&findRecord(await desktopJournal.read(),restore).backupRequired)
+    const backupRequired =
+      !!selection.backup ||
+      wantsBackup(instruction) ||
+      !!(restore && findRecord(await desktopJournal.read(), restore).backupRequired)
     const version = {
       baseline:
         restore?.context.baseline ??
@@ -508,7 +527,7 @@ export function createConversation() {
           await (client ?? (await connect(ws, scope))).show(ref)
         },
         clearPreview: async () => {
-          if(epoch===scope)await client?.clear()
+          if (epoch === scope) await client?.clear()
         },
         notify: () => {
           if (valid()) update({})
@@ -602,7 +621,10 @@ export function createConversation() {
     update({ active: true, error: undefined, noChange: false, progress: undefined })
     try {
       if (workspace) {
-        if (state.plan && wantsBackup(instruction)) {workspace.lockBackup();await pinBackup(state.plan)}
+        if (state.plan && wantsBackup(instruction)) {
+          workspace.lockBackup()
+          await pinBackup(state.plan)
+        }
         await client?.clear()
         ensure(await verify(), 'conflict')
         update({ shown: false })
@@ -706,7 +728,7 @@ export function createConversation() {
       )
     )
       return update({ error: 'wallpaperExpired' })
-    if(direction==='submit'&&requiresBackup())await pinBackup(plan)
+    if (direction === 'submit' && requiresBackup()) await pinBackup(plan)
     const result = await approve({
       resources: state.product?.search ?? state.services?.ports(plan),
       plan,
@@ -782,10 +804,12 @@ export function createConversation() {
     await prepare(state.selection, session, ctx.taskId, latest)
     await show()
   }
-  function requiresBackup(){return !!state.selection.backup||!!workspace?.requiresBackup()}
+  function requiresBackup() {
+    return !!state.selection.backup || !!workspace?.requiresBackup()
+  }
   return {
     requiresBackup,
-    independentBlocked:()=>state.selection.suggest||requiresBackup(),
+    independentBlocked: () => state.selection.suggest || requiresBackup(),
     subscribe(fn: () => void) {
       listeners.add(fn)
       return () => {
@@ -868,7 +892,7 @@ export function createConversation() {
       memory.clear()
       if (wantsBackup(text)) {
         workspace?.lockBackup()
-        if(state.plan)void pinBackup(state.plan).catch(error)
+        if (state.plan) void pinBackup(state.plan).catch(error)
         const choice = state.selection.choice
         choose(choice, { backup: true })
         update({ error: 'confirmation-required' })
@@ -891,7 +915,10 @@ export function createConversation() {
       ensure(panel?.task.live() && panel, 'cancelled')
       await client?.clear()
       update({ shown: false })
-      const guard = () => {ensure(!requiresBackup(),'confirmation-required');return rememberGuard(panel, name, category, verify)}
+      const guard = () => {
+        ensure(!requiresBackup(), 'confirmation-required')
+        return rememberGuard(panel, name, category, verify)
+      }
       await guard()
       unwrap(await webSettings.remember(name, category.name, panel.task.user, guard))
     },

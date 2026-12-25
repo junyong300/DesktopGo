@@ -12,7 +12,7 @@ interface Props {
 }
 const button = 'rounded-md border px-2 py-1 hover:bg-accent disabled:opacity-50'
 const field = 'w-full rounded-md border bg-background px-2 py-1'
-export function SkillManager({ store, language, onPreview,readOnly }: Props) {
+export function SkillManager({ store, language, onPreview, readOnly }: Props) {
   const t = skillMessages[language]
   const blank: SkillDraft = {
     name: '',
@@ -41,7 +41,7 @@ export function SkillManager({ store, language, onPreview,readOnly }: Props) {
     setDraft(input)
   }
   async function change(remove?: SkillRef) {
-    if(readOnly)return
+    if (readOnly) return
     setBusy(true)
     try {
       const result = await (remove ? store.remove(remove) : store.save(draft, editing))
@@ -152,7 +152,12 @@ export function SkillManager({ store, language, onPreview,readOnly }: Props) {
                       >
                         {t.edit}
                       </button>
-                      <button type="button" disabled={readOnly} className={button} onClick={() => setDeleting(id)}>
+                      <button
+                        type="button"
+                        disabled={readOnly}
+                        className={button}
+                        onClick={() => setDeleting(id)}
+                      >
                         {t.remove}
                       </button>
                     </>
@@ -219,7 +224,7 @@ export function SkillManager({ store, language, onPreview,readOnly }: Props) {
         <div className="flex gap-2">
           <button
             type="button"
-            disabled={readOnly||!rows.ok || !draft.name.trim()}
+            disabled={readOnly || !rows.ok || !draft.name.trim()}
             className={button}
             onClick={() => void change()}
           >

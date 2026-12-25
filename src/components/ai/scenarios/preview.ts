@@ -11,7 +11,7 @@ import { initializeGroupLayout } from '../groups/baseline'
 import type { ActionDiff, LayoutPipeline, PlanCoordinator } from '../plans/index'
 import { ensure, guarded, unwrap } from '../plans/journal'
 import { equal } from '../plans/layout'
-import {settingImpact,searchImpact} from '../preferences/settingImpacts'
+import { settingImpact, searchImpact } from '../preferences/settingImpacts'
 import { protectScope, type PreferenceImpact, type PreferenceTopic } from '../preferences/index'
 import { keys, parseDiff, pick, preferenceDiff } from '../product/search/options'
 import { layoutTargets } from '../resources/library/model'
@@ -61,9 +61,13 @@ export function scenarioImpacts(
     ensure(layout, 'missing')
     return layoutImpacts(d, layout)
   }
-  if(d.capabilityId==='search.save')return d.targetIds.map(id=>searchImpact(id,'search.save'))
+  if (d.capabilityId === 'search.save')
+    return d.targetIds.map(id => searchImpact(id, 'search.save'))
   ensure(d.capabilityId === 'scene.rules', 'invalid')
-  return d.targetIds.map(id => ({id,topics:[id.slice('scene.rule.'.length) as PreferenceTopic]}))
+  return d.targetIds.map(id => ({
+    id,
+    topics: [id.slice('scene.rule.'.length) as PreferenceTopic],
+  }))
 }
 const ruleIds = (rules: Rules) => Object.keys(rules).map(t => `scene.rule.${t}`)
 export function ruleDiff(current: Rules, selected: Rules, revision: number): ActionDiff | null {

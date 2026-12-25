@@ -71,8 +71,7 @@ export const resolveItemById = (
   itemById: ReadonlyMap<string, GridItem>,
   currentItems: readonly GridItem[],
   id: string
-): GridItem | undefined =>
-  itemById.get(id) ?? currentItems.find(item => getId(item) === id)
+): GridItem | undefined => itemById.get(id) ?? currentItems.find(item => getId(item) === id)
 
 export const resolveSelectedIconDragIds = (
   sourceOrder: Array<string | null>,

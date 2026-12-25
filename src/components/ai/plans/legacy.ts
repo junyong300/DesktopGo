@@ -3,7 +3,10 @@ import { checkDraft } from '../draftLayout'
 import { checkPreferenceWrite, readPreferencePolicy } from '../preferences/index'
 import { changedLayoutImpacts } from '../preferences/layoutImpacts'
 
-export interface CliLease { callerId: string; check: () => void }
+export interface CliLease {
+  callerId: string
+  check: () => void
+}
 import {
   refuse,
   success,
@@ -144,7 +147,9 @@ export async function adoptLayout(
   return unwrap(
     await transaction<PlanRef>(desktopJournal, async (journal, save) => {
       if (source === 'cli') {
-        unwrap(await checkPreferenceWrite(row.cliPolicyRevision!, changedLayoutImpacts(row.preview!)))
+        unwrap(
+          await checkPreferenceWrite(row.cliPolicyRevision!, changedLayoutImpacts(row.preview!))
+        )
         lease?.check()
       }
       retain(journal, structuredClone(row), 32)

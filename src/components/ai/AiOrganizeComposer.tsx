@@ -83,8 +83,13 @@ export function AiOrganizeComposer({
   onSendPrompt,
   onStopRun,
 }: AiOrganizeComposerProps) {
-  const personalBlocked=useSyncExternalStore(conversation.subscribe,conversation.independentBlocked,conversation.independentBlocked)
-  const memoryBusy=personalBlocked||!sessionsLoaded||phase==='loading'||phase==='applying'
+  const personalBlocked = useSyncExternalStore(
+    conversation.subscribe,
+    conversation.independentBlocked,
+    conversation.independentBlocked
+  )
+  const memoryBusy =
+    personalBlocked || !sessionsLoaded || phase === 'loading' || phase === 'applying'
   const prefersReducedMotion = useReducedMotion()
   const hasComposerText = composerValue.trim().length > 0
   const canSend =
@@ -143,12 +148,12 @@ export function AiOrganizeComposer({
 
   const handleSelectModel = (model: string) => {
     setModelMenuOpen(false)
-    if(!conversation.independentBlocked())onUpdateAiConfig({ model })
+    if (!conversation.independentBlocked()) onUpdateAiConfig({ model })
   }
 
   const handleSelectEffort = (effort: AiReasoningEffort) => {
     setEffortMenuOpen(false)
-    if(!conversation.independentBlocked())onUpdateAiConfig({ reasoningEffort: effort })
+    if (!conversation.independentBlocked()) onUpdateAiConfig({ reasoningEffort: effort })
   }
 
   return (
@@ -201,7 +206,7 @@ export function AiOrganizeComposer({
                 ref={modelButtonRef}
                 type="button"
                 onClick={toggleModelMenu}
-                disabled={!canUseControls||personalBlocked}
+                disabled={!canUseControls || personalBlocked}
                 aria-haspopup="dialog"
                 aria-expanded={modelMenuOpen}
                 title={translate('切换模型')}
@@ -244,7 +249,7 @@ export function AiOrganizeComposer({
                 ref={effortButtonRef}
                 type="button"
                 onClick={toggleEffortMenu}
-                disabled={!canUseControls||personalBlocked}
+                disabled={!canUseControls || personalBlocked}
                 aria-haspopup="menu"
                 aria-expanded={effortMenuOpen}
                 title={translate('思考程度')}
@@ -307,12 +312,7 @@ export function AiOrganizeComposer({
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
             <AiInspector
-              structuredRules={
-                <PreferenceEditor
-                  key={session?.id}
-                  busy={memoryBusy}
-                />
-              }
+              structuredRules={<PreferenceEditor key={session?.id} busy={memoryBusy} />}
               inspector={inspector}
               setInspector={setInspector}
               session={session}

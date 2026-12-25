@@ -7,7 +7,10 @@ import { translate } from '@/lib/i18n'
 import type { LaunchpadPreview, LayoutRequest } from '../ai/organizeService'
 import type { PersistedLayout } from '../icon-grid/model'
 
-type MainRequest = LayoutRequest | { id: string; action: 'flushBackup' } | {id:string;action:'cli';input:import('../ai/cli/protocol').Envelope}
+type MainRequest =
+  | LayoutRequest
+  | { id: string; action: 'flushBackup' }
+  | { id: string; action: 'cli'; input: import('../ai/cli/protocol').Envelope }
 
 type ActivePreview = LaunchpadPreview & {
   id: string
@@ -107,22 +110,56 @@ export function useLayoutRequests(
           return reply(null, 'flush')
         }
       }
-      if(request.action==='cli'){
-        const {command,input}=request.input
-        const control=['result','revoke'].includes(command)||command==='call'&&['result','cancel','revoke'].includes(String(input.action))
-        if(!control&&(busy.current||editing()||current.current))return reply(null,'conflict')
-        if(!control)busy.current=true
-        try{
-          const [{handleCli},{desktopEffectsPort},{mainConsumers}]=await Promise.all([import('../ai/cli/protocol'),import('../ai/effects/desktop'),import('../ai/conversation/consumers')])
-          const blocked=()=>!!(editing()||current.current)
-          const result=await handleCli(request.input,{
-            port:desktopEffectsPort(mainConsumers(useIconStore.getState,blocked,()=>true)),
-            env:{current:()=>{const state=useIconStore.getState();if(blocked()||state.error||state.loading)throw Error();return state},refresh,showPreview(){throw Error()},currentPreview(){throw Error()},defaultScrollGroupName:i=>translate('网格 {index}',{index:i+1})},
-            measure:async({layout})=>{if(!layout?.columns||!layout.geometryKey||!layout.pageSize)throw Error();return {columns:layout.columns,rows:Math.ceil(layout.pageSize/layout.columns),geometryKey:layout.geometryKey,width:window.innerWidth,height:window.innerHeight}}
+      if (request.action === 'cli') {
+        const { command, input } = request.input
+        const control =
+          ['result', 'revoke'].includes(command) ||
+          (command === 'call' && ['result', 'cancel', 'revoke'].includes(String(input.action)))
+        if (!control && (busy.current || editing() || current.current))
+          return reply(null, 'conflict')
+        if (!control) busy.current = true
+        try {
+          const [{ handleCli }, { desktopEffectsPort }, { mainConsumers }] = await Promise.all([
+            import('../ai/cli/protocol'),
+            import('../ai/effects/desktop'),
+            import('../ai/conversation/consumers'),
+          ])
+          const blocked = () => !!(editing() || current.current)
+          const result = await handleCli(request.input, {
+            port: desktopEffectsPort(mainConsumers(useIconStore.getState, blocked, () => true)),
+            env: {
+              current: () => {
+                const state = useIconStore.getState()
+                if (blocked() || state.error || state.loading) throw Error()
+                return state
+              },
+              refresh,
+              showPreview() {
+                throw Error()
+              },
+              currentPreview() {
+                throw Error()
+              },
+              defaultScrollGroupName: i => translate('网格 {index}', { index: i + 1 }),
+            },
+            measure: async ({ layout }) => {
+              if (!layout?.columns || !layout.geometryKey || !layout.pageSize) throw Error()
+              return {
+                columns: layout.columns,
+                rows: Math.ceil(layout.pageSize / layout.columns),
+                geometryKey: layout.geometryKey,
+                width: window.innerWidth,
+                height: window.innerHeight,
+              }
+            },
           })
           return reply(result)
-        }catch(error){const {PlanError}=await import('../ai/plans/journal');return reply(null,error instanceof PlanError?error.reason:'unavailable')}
-        finally{if(!control)busy.current=false}
+        } catch (error) {
+          const { PlanError } = await import('../ai/plans/journal')
+          return reply(null, error instanceof PlanError ? error.reason : 'unavailable')
+        } finally {
+          if (!control) busy.current = false
+        }
       }
       // A pending local approval blocks layout operations, not its own revocation.
       if (request.action === 'result' || request.action === 'revoke') {

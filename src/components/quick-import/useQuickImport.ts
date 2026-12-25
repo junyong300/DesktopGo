@@ -33,7 +33,9 @@ export function useQuickImport({ open, onImported }: UseQuickImportParams) {
   /** 是否在弹窗里显示系统自带工具（管理工具、辅助功能等）：默认隐藏。 */
   const [showSystemTools, setShowSystemTools] = useState(false)
   /** 正在编辑的应用：key 定位条目，draft 是「编辑图标信息」弹窗的初始值。 */
-  const [editingApp, setEditingApp] = useState<{ key: string; draft: AddIconDialogDraft } | null>(null)
+  const [editingApp, setEditingApp] = useState<{ key: string; draft: AddIconDialogDraft } | null>(
+    null
+  )
   const scanRequestRef = useRef(0)
   const previewRequestRef = useRef(0)
 
@@ -122,9 +124,7 @@ export function useQuickImport({ open, onImported }: UseQuickImportParams) {
   const toggleShowSystemTools = useCallback((show: boolean) => {
     setShowSystemTools(show)
     if (!show) {
-      setApps(current =>
-        current.map(app => (app.systemTool ? { ...app, selected: false } : app))
-      )
+      setApps(current => current.map(app => (app.systemTool ? { ...app, selected: false } : app)))
     }
   }, [])
 

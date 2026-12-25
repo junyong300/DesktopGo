@@ -37,6 +37,10 @@ export function usePagedDragLifecycle({
   actions,
   pendingMoveTolerance,
 }: UsePagedDragLifecycleParams) {
+  // Syncs the latest actions into the caller's ref bag so pointer handlers
+  // always invoke fresh closures. Deliberate mutation of a ref object
+  // passed in by the parent; react-hooks/immutability does not allow it.
+  /* eslint-disable react-hooks/immutability */
   const armPointerControllerSession = () => {
     controllerRefs.beginDrag.current = actions.beginDrag
     controllerRefs.onDragMove.current = actions.onDragMove
@@ -46,6 +50,7 @@ export function usePagedDragLifecycle({
     controllerRefs.abortPending.current = actions.abortPending
     controllerRefs.cancelDrag.current = actions.cancelDrag
   }
+  /* eslint-enable react-hooks/immutability */
 
   useEffect(() => {
     armPointerControllerSession()

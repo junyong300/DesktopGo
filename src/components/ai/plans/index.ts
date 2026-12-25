@@ -34,7 +34,12 @@ export { restoreLayout, applyManualEdit } from './layout'
  * executable payload. Bind CLI to its authenticated caller before invoking this port. */
 export function createPlanCoordinator(
   host: PlanHost,
-  options: { pipeline?: LayoutPipeline; storage?: JournalStorage; limit?: number;requiresBackup?:()=>boolean } = {}
+  options: {
+    pipeline?: LayoutPipeline
+    storage?: JournalStorage
+    limit?: number
+    requiresBackup?: () => boolean
+  } = {}
 ) {
   const storage = options.storage ?? desktopJournal
   const limit = Math.max(1, options.limit ?? 12)
@@ -57,7 +62,7 @@ export function createPlanCoordinator(
         options.pipeline
       )
       if (!row) return success(null)
-      if(options.requiresBackup?.())row.backupRequired=true
+      if (options.requiresBackup?.()) row.backupRequired = true
       retain(journal, row, limit)
       await save()
       return success(row.plan)
@@ -84,9 +89,10 @@ export function createPlanCoordinator(
         await save()
         return success(old.plan)
       }
-      if(options.requiresBackup?.())row.backupRequired=true
+      if (options.requiresBackup?.()) row.backupRequired = true
       if (
-        old.backupRequired===row.backupRequired && old.plan.state === 'preview' &&
+        old.backupRequired === row.backupRequired &&
+        old.plan.state === 'preview' &&
         equal(old.plan.diffs, row.plan.diffs) &&
         equal(old.plan.context, row.plan.context) &&
         equal(old.plan.selectedDiffIds, row.plan.selectedDiffIds) &&

@@ -24,8 +24,7 @@ interface CategoryGroup {
 const iconBtn =
   'flex h-7 w-7 shrink-0 items-center justify-center rounded-button text-muted-foreground transition-colors hover:bg-accent hover:text-foreground'
 
-const rowInputClass =
-  'h-7 border-transparent bg-transparent px-2 text-xs hover:border-input'
+const rowInputClass = 'h-7 border-transparent bg-transparent px-2 text-xs hover:border-input'
 
 function SourceBadge({ row }: { row: AiIconCategoryRow }) {
   if (row.deleted) {
@@ -67,11 +66,22 @@ interface CategoryRowProps {
 /** 分类输入共用的 datalist id（datalist 渲染在组件根部）。 */
 const CATEGORY_DATALIST_ID = 'icon-category-options'
 
-function CategoryRow({ row, onNameChange, onCategoryChange, onDelete, onRestore }: CategoryRowProps) {
+function CategoryRow({
+  row,
+  onNameChange,
+  onCategoryChange,
+  onDelete,
+  onRestore,
+}: CategoryRowProps) {
   const nameReadonly = row.origin === 'builtin' || row.deleted
 
   return (
-    <div className={cn('group flex items-center gap-1.5 rounded-button px-1.5 py-0.5', row.deleted && 'opacity-60')}>
+    <div
+      className={cn(
+        'group flex items-center gap-1.5 rounded-button px-1.5 py-0.5',
+        row.deleted && 'opacity-60'
+      )}
+    >
       <Input
         value={row.name}
         readOnly={nameReadonly}
@@ -84,7 +94,11 @@ function CategoryRow({ row, onNameChange, onCategoryChange, onDelete, onRestore 
         }
         spellCheck={false}
         autoFocus={row.name === ''}
-        className={cn(rowInputClass, 'min-w-0 flex-1', row.deleted && 'line-through decoration-muted-foreground')}
+        className={cn(
+          rowInputClass,
+          'min-w-0 flex-1',
+          row.deleted && 'line-through decoration-muted-foreground'
+        )}
       />
       <span aria-hidden="true" className="shrink-0 text-[10px] text-muted-foreground">
         →
@@ -123,7 +137,10 @@ function CategoryRow({ row, onNameChange, onCategoryChange, onDelete, onRestore 
             type="button"
             onClick={onDelete}
             title={translate('删除')}
-            className={cn(iconBtn, 'hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-300')}
+            className={cn(
+              iconBtn,
+              'hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-300'
+            )}
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
@@ -188,7 +205,11 @@ function CategoryEditor({ onReload }: { onReload: () => void }) {
     }
   }, [])
 
-  const rows = useMemo(() => mergeIconCategoryRows(builtins, { entries: userEntries, deletedBuiltinNames: deletedNames }), [builtins, userEntries, deletedNames])
+  const rows = useMemo(
+    () =>
+      mergeIconCategoryRows(builtins, { entries: userEntries, deletedBuiltinNames: deletedNames }),
+    [builtins, userEntries, deletedNames]
+  )
 
   const groups = useMemo<CategoryGroup[]>(() => {
     const map = new Map<string, AiIconCategoryRow[]>()
@@ -229,11 +250,7 @@ function CategoryEditor({ onReload }: { onReload: () => void }) {
   }
 
   /** 破坏性操作的统一入口：执行变更并提供「撤销」。 */
-  const withUndo = (
-    nextEntries: AiIconCategoryEntry[],
-    nextDeleted: string[],
-    message: string
-  ) => {
+  const withUndo = (nextEntries: AiIconCategoryEntry[], nextDeleted: string[], message: string) => {
     const prevEntries = userEntries
     const prevDeleted = deletedNames
     apply(nextEntries, nextDeleted)
@@ -295,7 +312,8 @@ function CategoryEditor({ onReload }: { onReload: () => void }) {
   }
 
   const handleDelete = (row: AiIconCategoryRow) => {
-    const sameName = (entry: AiIconCategoryEntry) => entry.name.toLowerCase() === row.name.toLowerCase()
+    const sameName = (entry: AiIconCategoryEntry) =>
+      entry.name.toLowerCase() === row.name.toLowerCase()
     if (row.origin === 'builtin') {
       withUndo(
         userEntries.filter(entry => !sameName(entry)),
@@ -312,7 +330,8 @@ function CategoryEditor({ onReload }: { onReload: () => void }) {
   }
 
   const handleRestore = (row: AiIconCategoryRow) => {
-    const sameName = (entry: AiIconCategoryEntry) => entry.name.toLowerCase() === row.name.toLowerCase()
+    const sameName = (entry: AiIconCategoryEntry) =>
+      entry.name.toLowerCase() === row.name.toLowerCase()
     if (row.deleted) {
       apply(
         userEntries.filter(entry => !sameName(entry)),
@@ -325,7 +344,10 @@ function CategoryEditor({ onReload }: { onReload: () => void }) {
       return
     }
     // 恢复被修改的内置条目：移除同名覆盖即可回到内置值。
-    apply(userEntries.filter(entry => !sameName(entry)), deletedNames)
+    apply(
+      userEntries.filter(entry => !sameName(entry)),
+      deletedNames
+    )
     toast.success(translate('已恢复内置分类'), {
       key: 'icon-category-mgr',
       title: translate('图标分类知识库'),
@@ -378,9 +400,7 @@ function CategoryEditor({ onReload }: { onReload: () => void }) {
     }
     // 内置条目逐个落覆盖；自定义/草稿与既有覆盖直接改分类字段。
     const overridden = new Set(
-      userEntries
-        .filter(entry => entry.category === oldCat)
-        .map(entry => entry.name.toLowerCase())
+      userEntries.filter(entry => entry.category === oldCat).map(entry => entry.name.toLowerCase())
     )
     let next = userEntries.map(entry =>
       entry.category === oldCat ? { ...entry, category: nextCat } : entry
@@ -516,7 +536,9 @@ function CategoryEditor({ onReload }: { onReload: () => void }) {
                   )}
                 >
                   <span className="min-w-0 flex-1 truncate">{group.category}</span>
-                  <span className={cn('shrink-0 text-[10px]', active ? 'opacity-70' : 'opacity-60')}>
+                  <span
+                    className={cn('shrink-0 text-[10px]', active ? 'opacity-70' : 'opacity-60')}
+                  >
                     {group.liveCount}
                   </span>
                 </button>
@@ -583,14 +605,26 @@ function CategoryEditor({ onReload }: { onReload: () => void }) {
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
-                  <button type="button" onClick={startRename} title={translate('重命名分类')} className={iconBtn}>
+                  <button
+                    type="button"
+                    onClick={startRename}
+                    title={translate('重命名分类')}
+                    className={iconBtn}
+                  >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={handleDeleteCategory}
-                    title={confirmCat === effectiveCat ? translate('再次点击确认删除') : translate('删除分类')}
-                    className={cn(iconBtn, confirmCat === effectiveCat && 'bg-red-500/10 text-red-600 dark:text-red-300')}
+                    title={
+                      confirmCat === effectiveCat
+                        ? translate('再次点击确认删除')
+                        : translate('删除分类')
+                    }
+                    className={cn(
+                      iconBtn,
+                      confirmCat === effectiveCat && 'bg-red-500/10 text-red-600 dark:text-red-300'
+                    )}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

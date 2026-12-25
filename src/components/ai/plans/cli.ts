@@ -25,7 +25,7 @@ export async function cliPlan(
   if (action === 'revoke') {
     return unwrap(
       await transaction(desktopJournal, async (journal, save) => {
-        const row = cliRecord(journal, planId,callerId)
+        const row = cliRecord(journal, planId, callerId)
         ensure(row.plan.state === 'preview' || row.plan.state === 'cancelled', 'conflict')
         if (row.plan.state === 'preview') {
           row.plan.state = 'cancelled'
@@ -36,7 +36,7 @@ export async function cliPlan(
       })
     )
   }
-  const { plan, updatedAt } = cliRecord(await desktopJournal.read(), planId,callerId)
+  const { plan, updatedAt } = cliRecord(await desktopJournal.read(), planId, callerId)
   const expiresAt = plan.state === 'preview' ? updatedAt + 900_000 : undefined
   return {
     planId,

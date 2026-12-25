@@ -100,9 +100,9 @@ export function modelDesk(
   registry: CapabilityRegistry,
   authority: Authority,
   request: () => ExecutionRequest,
-  show: (s: ModelState & {notice?:string}) => void,
+  show: (s: ModelState & { notice?: string }) => void,
   english: boolean,
-  requiresBackup:()=>boolean
+  requiresBackup: () => boolean
 ) {
   let ticket: { id: string; args: unknown; callId: string; scope: ConfirmationScope } | undefined
   const personal: Authority = {
@@ -130,7 +130,7 @@ export function modelDesk(
       ])
     )
     ensure(!signal.aborted, 'cancelled')
-    ensure(!requiresBackup(),'confirmation-required')
+    ensure(!requiresBackup(), 'confirmation-required')
   })
   const read = async (call: CapabilityCall, r: ExecutionRequest) => {
     const result = await local.execute(call, r)
@@ -159,7 +159,10 @@ export function modelDesk(
       unwrap(await read({ id: caps.check.id, version: 1, args: {} }, request()))
     },
     async confirm(call: { id: string; version: 1; args: ModelUpdateChange }) {
-      if(requiresBackup()){show({notice:'backup-required'});return}
+      if (requiresBackup()) {
+        show({ notice: 'backup-required' })
+        return
+      }
       const r = request(),
         kind = call.id === caps.install.id ? 'install' : 'switch'
       ensure(r.context.mode === 'collaborate' && call.id === caps[kind].id, 'denied')

@@ -15,6 +15,9 @@ export function settingImpact(key: SettingKey): PreferenceImpact {
   if (key === 'searchShortcut' || key === 'fileDialogSearchEnabled') topics.push('search')
   return { id: key, topics }
 }
-export function searchImpact(id:string,operation:'search.save'|'search.open'):PreferenceImpact {
-  return {id,topics:operation==='search.save'?['settings','search']:['search']}
+export function searchImpact(
+  id: string,
+  operation: 'search.save' | 'search.open'
+): PreferenceImpact {
+  return { id, topics: operation === 'search.save' ? ['settings', 'search'] : ['search'] }
 }

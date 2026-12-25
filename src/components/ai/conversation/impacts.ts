@@ -11,8 +11,8 @@ import {
   type PreferencePolicy,
   checkPreferenceWrite,
 } from '../preferences/index'
-import {settingImpact,searchImpact} from '../preferences/settingImpacts'
-export {settingImpact} from '../preferences/settingImpacts'
+import { settingImpact, searchImpact } from '../preferences/settingImpacts'
+export { settingImpact } from '../preferences/settingImpacts'
 import { desktopEntries } from '../resources/entries/service'
 import { entryKinds, entryInfo } from '../resources/entries/catalog'
 import { actions as libraryActions } from '../resources/library/model'
@@ -80,8 +80,7 @@ export async function planImpacts(plan: ChangePlan, row: PlanRecord) {
     const op = d.capabilityId
     let topic: PreferenceTopic
     if (op === 'search.save' || op === 'search.open') {
-      for (const id of d.targetIds)
-        impacts.push(searchImpact(id,op))
+      for (const id of d.targetIds) impacts.push(searchImpact(id, op))
       continue
     }
     if (op === 'resources.categories.edit') topic = 'categories'

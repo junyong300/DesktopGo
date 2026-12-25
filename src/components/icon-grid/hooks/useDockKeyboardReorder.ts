@@ -1,4 +1,11 @@
-import { useCallback, useRef, useState, type Dispatch, type KeyboardEvent, type SetStateAction } from 'react'
+import {
+  useCallback,
+  useRef,
+  useState,
+  type Dispatch,
+  type KeyboardEvent,
+  type SetStateAction,
+} from 'react'
 import type { HotseatEntry } from '../model'
 import { reconcileHotseatEntries, reorderHotseatItemIds } from '../domain/hotseatLayout'
 import { useDocumentDirection } from './useDocumentDirection'
